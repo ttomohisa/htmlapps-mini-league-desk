@@ -4,8 +4,8 @@
 
 - **Name:** Mini League Desk
 - **Japanese name:** Mini League Desk / ミニリーグ運営
-- **Current app version:** v1.1.0 (unreleased)
-- **Stable release:** v1.0.3
+- **Current source version:** v1.1.1
+- **Published version:** see the [latest GitHub Release](https://github.com/ttomohisa/htmlapps-mini-league-desk/releases/latest).
 - **One-sentence purpose:** Small-event organizers can prepare a round-robin event, record results, see what is next, find remaining matches, and check standings without accounts or a server.
 - **Primary users:** Organizers of small table-tennis, badminton, futsal, board-game, card-game, school, club, office, and casual round-robin events.
 - **Typical scale:** 3–16 participants. The UI may support larger rosters where browser performance remains reasonable.
@@ -568,6 +568,15 @@ The exported standings PNG keeps its full localized record heading within its av
 - Preserve the Help dialog's fixed header, independent reading-area scroll, safe-area padding, dismissal, and focus return.
 - Keep result entry, standings, persistence, exports, and the existing local-processing shield unchanged.
 - Verify the contract in source, readable, repository-root, and decoded self-extract HTML; use native wheel, keyboard, and geometry checks to verify actual scrolling behavior.
+
+## v1.1.1 event desk
+
+- The header retains the app icon, the same Mini League Desk wordmark and typography in both languages, the language switch, and Help. Do not put the version or an explanatory subtitle under the title. Preserve the desktop local-processing badge location.
+- Keep the two setup sections distinct, retain individual and bulk add controls, and omit the oversized empty roster illustration. Keep match and standings table rules where they help readers follow rows.
+- The participant breakdown on Matches is collapsed initially. It opens to show a participant’s pending and completed opponents without changing results or replacing the fixtures. The next match on Progress opens result entry.
+- Expandable app information at the end of Help shows the version, MIT license, and actual UTC build time. The desktop footer contains version and license information with a repository link. Hide the informational footer on phones and short touch-oriented landscape screens; keep the functional navigation available.
+- Opening score entry may focus the first score field, but must not move focus away from a field the operator has already selected.
+- Scoring rules, fixture generation, saved-event schema, and JSON import semantics are unchanged.
 
 ## v1.1.0 visual hierarchy
 - Event overview: a single restrained outline, a first row with title/mode and three compact counts, and a slim action/navigation row. Autosave explanation lives inside the existing backup disclosure.

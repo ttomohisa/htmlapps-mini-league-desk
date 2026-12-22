@@ -8,9 +8,7 @@
 
 Mini League Desk is a privacy-focused browser tool for running small round-robin events. It generates the schedule, records results and scores, shows remaining matches and standings, and saves multiple events in the browser without requiring an account.
 
-Current source version: **v1.1.0**. When changes reach `main`, CI creates the matching version tag and GitHub Release.
-
-v1.0.3 pauses background page scrolling while a dialog is open. Dialog headers stay visible while their bodies scroll, keeping backup, output, result-entry, and confirmation actions reachable in short windows. Help retains its fixed header and independently scrollable reading area.
+Current source version: **v1.1.1**. To check the running version and UTC build time, open **? → How to use & notes** and expand the app information at the end.
 
 ## 🚀 Live demo
 
@@ -42,12 +40,7 @@ Open the [live demo](https://ttomohisa.github.io/htmlapps-mini-league-desk/). No
 
 ### Use it as a standalone HTML file
 
-1. Download or clone this repository.
-2. Run `.\build-standalone.bat` on Windows.
-3. Open `dist/index.html` directly in your browser.
-4. You can copy that HTML file elsewhere and use it later without a web server.
-
-The build also produces `dist/index.self-extract.html` and the repository-root readable copy `mini-league-desk.html`.
+Download a standalone HTML file from the [latest release](https://github.com/ttomohisa/htmlapps-mini-league-desk/releases/latest), then open it in your browser. Both the readable and self-extracting versions work offline. No build step is needed.
 
 ## Usage
 
@@ -58,8 +51,8 @@ The build also produces `dist/index.self-extract.html` and the repository-root r
    - Score entry
 3. Add at least three participants. You can add one person at a time or paste multiple names.
 4. Reorder participants with the drag handle or arrow buttons if needed, then confirm the roster.
-5. Use **Progress** to see completion status and suggested next matches.
-6. Use **Matches** to switch between the match list and the round-robin table.
+5. On **Progress**, select the next suggested match to enter its result. Results can be recorded in any order.
+6. On **Matches**, use the list or the round-robin table to find another match. Expand the participant breakdown to see one person’s remaining and completed opponents.
 7. Select a match cell or match row and enter the result. In score mode, enter both scores and the app derives ○ / × / △ automatically.
 8. Use **Standings** to review the current ranking.
 9. Use **Export** for CSV, PNG, or print output.
@@ -159,14 +152,14 @@ Best effort:
 
 ## Release automation
 
-After a merge into `main`, the existing Pages workflow validates and builds the standalone app before creating a semantic-version tag and GitHub Release. The release attaches readable and self-extracting HTML files. Existing releases are not recreated.
+After a merge into `main`, the build verifies both standalone HTML files. The release job publishes them under the version from `app.config.json`. A new tag points to the main commit that was built; an existing release is skipped. Pages deploys in a separate job when enabled.
 
 ## Development and build layout
 
 ```text
 .
 ├─ src/index.template.html       # Editable application source
-├─ app.config.json               # App metadata and v1.1.0 version
+├─ app.config.json               # App metadata and version
 ├─ assets/
 │  ├─ favicon.svg
 │  ├─ screenshot.png

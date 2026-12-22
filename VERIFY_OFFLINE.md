@@ -1,34 +1,39 @@
-# Offline Verification
+# Offline verification
 
-1. Run `build-standalone.bat`.
-2. Open `dist/index.html` and `dist/index.self-extract.html` directly.
-3. Open browser developer tools and clear the Network panel.
-4. Enable offline mode or disconnect the device.
-5. Reload the local HTML.
-6. Exercise every core input, editing, preview, worker, and export flow.
-7. Confirm there is no failed external resource request and no console error.
-8. Change the suggested output filename, export, and confirm both the filename and file contents are correct.
-9. If the app can replace its primary input while processing, change the input mid-process and confirm no stale result from the old input appears.
-10. Confirm output files still open correctly.
+Run `build-standalone.bat` on Windows. Repeat the following checklist for
+`dist/index.html` and `dist/index.self-extract.html`, opened directly with
+`file://`. Use a fresh browser profile and synthetic participant names.
 
-For GitHub Pages, one initial request downloads the HTML. Clear the Network panel after the page has loaded, then test the complete app flow.
+1. Open developer tools, clear the Network log, enable offline mode, and reload.
+   Confirm the app renders and that it makes no external requests for code,
+   fonts, data, or assets. The self-extracting version should finish loading
+   without decompression or CSP errors.
+2. In each language, open Help and check the version, license and UTC build
+   time in the app-information section. Dismiss using the close button,
+   Escape, and the backdrop. Repeat at a phone width.
+3. Start a score-based event with at least three participants. Try individual
+   entry, multiline paste and participant reordering with the arrow buttons
+   or drag handle. Confirm each unordered pair occurs once.
+4. Enter a result from Progress. On Matches, try opening the same result from
+   the table and changing the second participant’s score. Check progress,
+   standings, filtering, and Undo. Expand the participant breakdown and
+   check both remaining and completed opponents.
+5. Reload. Confirm the event and scores are still present if browser storage
+   is available. Export JSON; import it as a separate saved event. Check the
+   imported scores and confirm the original event remains available. In a
+   disposable profile with storage writes blocked, record another result: the
+   warning should remain visible, not be replaced by a success message.
+   Export a JSON backup before reloading and check it contains the new score.
+6. Save the two CSVs and a standings PNG with edited filenames; open each
+   file and compare its contents with the event. Check print preview locally
+   without sending anything to a physical printer.
+7. Check the Console for unexpected errors. Report the browser and screen
+   sizes used, and distinguish simulated touch/print preview from real-device
+   or physical-printer tests.
 
+For the hosted GitHub Pages version, fetching the initial HTML requires a
+network connection. Clear the Network log **after** that download to check
+that league operations themselves run locally.
 
-## Self-extracting variant
-
-Open `dist/index.html` first and confirm that the browser favicon and upper-left application brand icon use the same artwork from `assets/favicon.svg`. Then open `dist/index.self-extract.html` directly, confirm that the loading screen text is readable, the same favicon as `dist/index.html` is visible, and the loading screen disappears. Repeat the same offline checks and verify that the browser console contains no decompression or CSP errors. `scripts/verify-self-extract.ps1` also enforces an ASCII-only loader and byte-for-byte restoration of the readable HTML.
-## Optional WebRTC QR pairing component
-
-The starter does not enable WebRTC by default. If the application copies `components/webrtc-qr-pairing.html`, verify the connection behavior separately in addition to the normal no-CDN/API checks:
-
-1. Confirm `RTCPeerConnection` is created with `iceServers: []`.
-2. Confirm no signaling server, STUN, TURN, WebSocket, fetch/XHR API, or runtime CDN was added.
-3. Complete a host → joining device → host QR exchange on the same reachable LAN.
-4. Confirm Offer/Answer QR data is not shown until ICE gathering reaches `complete`.
-5. Deny camera permission and confirm the manual copy/paste signaling fallback remains usable.
-6. Test connect → disconnect → reconnect repeatedly so stale PeerConnection/DataChannel events do not corrupt the next attempt.
-7. Test a pre-connect joining-side ICE failure and confirm the Answer QR is regenerated with a fresh PeerConnection/session.
-8. Force a network failure (for example, a guest network or client-isolation environment) and confirm diagnostics explain candidate/route state without exposing IP addresses.
-
-`connect-src 'none'` remains expected. The direct WebRTC DataChannel is intentional peer-to-peer application traffic, not a hidden runtime dependency.
-
+The app’s CSP keeps `connect-src 'none'`. The optional networking components
+in this repository’s template library are not part of Mini League Desk.

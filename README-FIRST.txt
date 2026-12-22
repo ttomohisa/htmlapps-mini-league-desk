@@ -1,18 +1,17 @@
-Single HTML App Template
-========================
+Mini League Desk / ミニリーグ運営
 
-1. Read README.ja.md.
-2. Rewrite APP_SPEC.md for the new application.
-3. Update app.config.json and replace `assets\favicon.svg` with the application icon. The build uses that one file for both the browser favicon and upper-left app icon.
-4. Inspect components/ and reuse generic patterns where they fit: Undo toast for reversible actions, confirmation dialog for irreversible/high-risk actions, compact popover menus, preset/custom numeric settings, async source guards, the mobile bottom bar for persistent smartphone navigation/actions, and webrtc-qr-pairing.html for fully serverless same-LAN browser pairing. For the WebRTC component, also copy the pinned assets from examples/dependencies.webrtc-qr.json. For long 3-5 group smartphone tools, prefer mobile page tabs over one long stacked page.
-5. Give the repository to the coding LLM and tell it to read AGENTS.md first.
-6. If you add or change dependencies, sync dependencies.lock.json with scripts\sync-dependency-lock.ps1; use scripts\update-dependency.ps1 for reviewed upgrades.
-7. If the app exports files, make the output filename user-editable before export.
-8. Run build-standalone.bat on Windows. It runs scripts\check-powershell-syntax.ps1 before the build; fix parser or encoding failures instead of bypassing them.
-9. Review dist\build-size-report.json, then open dist\index.html and dist\index.self-extract.html directly and test both with the network disabled. On smartphones, also verify the help dialog can scroll to its final item.
+日本語
+通常版または自己展開版のHTMLをブラウザで開きます。登録やサーバーは不要です。
+大会名（任意）と記録方式を選び、3人以上を追加して参加者を確定します。
+「進行」の次の試合か、「対戦」の試合行・対戦表セルを押して結果を入力します。
+保存先はこのブラウザです。大会を別の端末に移すときや、サイトデータを消す前には
+「バックアップ・復元」からJSONを保存してください。CSVや順位表画像からは復元できません。
+詳しい説明：README.ja.md ／ アプリ右上の「？」→「使い方と注意事項」
 
-Do not edit either generated HTML in dist\ manually.
-
-WebRTC readiness
-
-For custom WebRTC DataChannel layouts, set readyChannelLabel to a reliable control channel and wait for onConnected rather than raw PeerConnection connected.
+English
+Open the readable or self-extracting HTML file in your browser. No account or server is needed.
+Choose a result mode, add at least three participants, and confirm the roster.
+Select the next match on Progress, or a match on the list or round-robin table, to record its result.
+Events are saved in this browser. Export a JSON backup before moving devices or clearing site data.
+A results CSV or standings image is not a restorable backup.
+More help: README.md or the ? button in the app.

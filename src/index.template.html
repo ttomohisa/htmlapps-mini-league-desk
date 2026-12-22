@@ -88,33 +88,14 @@
     .brand-name {
       margin: 0;
       padding-block: 1px 2px;
-      font-size: 17px;
+      font-family: system-ui,-apple-system,"Segoe UI",sans-serif;
+      font-weight: 700;
+      font-size: 18px;
       line-height: 1.4;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .version-badge {
-      display: inline-flex;
-      margin-left: 7px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: var(--surface-muted);
-      font-size: 11px;
-      font-weight: 650;
-      vertical-align: 2px;
-    }
-    .brand-meta {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .header-actions { margin-left: auto; display: flex; flex-shrink: 0; align-items: center; gap: 6px; }
+    .header-actions button { min-width: 44px; min-height: 44px; }
     .language-button {
       padding: 6px 1px;
       border: 0;
@@ -426,19 +407,6 @@
     .small-icon-button.danger:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger); }
     .small-icon-button:disabled { opacity: .28; cursor: not-allowed; }
     .small-icon-button svg { width: 17px; height: 17px; }
-    .empty-state {
-      display: grid;
-      place-items: center;
-      min-height: 170px;
-      padding: 28px 18px;
-      border: 1px dashed var(--line-strong);
-      border-radius: 12px;
-      text-align: center;
-      color: var(--muted);
-    }
-    .empty-state svg { width: 38px; height: 38px; margin-bottom: 10px; color: var(--accent); }
-    .empty-state strong { display: block; color: var(--text); font-size: 14px; }
-    .empty-state p { max-width: 330px; margin: 6px 0 0; font-size: 12px; }
 
     .participant-edit-form {
       display: grid;
@@ -1338,8 +1306,7 @@
       .header-inner { padding-block: 8px; }
       .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
       .brand-name { font-size: 15px; line-height: 1.5; padding-bottom: 3px; }
-      .brand-meta { display: none; }
-      .header-actions { gap: 11px; }
+      .header-actions { gap: 2px; }
       .main { padding-top: 18px; }
       .panel { padding: 14px; border-radius: 14px; }
       .inline-form { grid-template-columns: 1fr; }
@@ -1561,7 +1528,6 @@
       border: 1px solid var(--line-strong);
       border-radius: 10px;
     }
-    .empty-state { min-height: 148px; padding: 24px 18px; border: 0; border-radius: 0; }
     .participant-add-panel { padding: 10px 0; border: 0; border-radius: 0; background: transparent; }
     .start-card {
       margin-top: 22px;
@@ -2044,6 +2010,44 @@
       .event-library-actions { justify-content: flex-start; }
     }
 
+    .app-info { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .app-info>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .app-info>summary::-webkit-details-marker { display:none; }
+    .app-info>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .app-info[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
+    .setup-secondary { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; }
+    .setup-secondary .backup-details { margin: 0; }
+    .setup-secondary .backup-details[open] { flex:1 1 100%; }
+    .participant-match-panel { margin-bottom: 14px; padding: 0; }
+    .participant-match-panel > summary { padding: 12px 2px; min-height: 44px; cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .participant-match-panel[open] { padding-bottom: 16px; }
+    .next-match-button { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 1px 12px; width: 100%; }
+    .next-match-round, .next-match-names { grid-column: 1; }
+    .next-match-action { grid-column: 2; grid-row: 1 / span 2; color: var(--accent); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+    .next-match-button:hover .next-match-action { color: var(--accent-hover); }
+    @media (max-width: 600px) {
+      .page-intro p { display: none; }
+      .setup-grid .panel-head { margin-bottom: 12px; }
+      .setup-grid .section-divider { margin-block: 12px; }
+      .result-mode-card { padding-block: 8px; min-height: 44px; }
+      .setup-grid .inline-form { grid-template-columns: minmax(0,1fr) auto; }
+    }
+    @media (orientation: landscape) and (pointer: coarse) and (max-height: 540px) { body > footer { display:none; } }
     @media print {
       @page { size: auto; margin: 12mm; }
       body { background: #fff !important; color: #111 !important; }
@@ -2096,7 +2100,7 @@
       *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   
-    @media (max-width: 600px) { body > footer, .local-badge { display: none; } .page-intro { padding-bottom: 12px; } }
+    @media (max-width: 600px) { body > footer, .local-badge { display: none; } .page-intro { padding-bottom: 0; } }
 </style>
 </head>
 <body>
@@ -2105,8 +2109,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt=""></div>
         <div class="brand-copy">
-          <p class="brand-name"><span>Mini League Desk</span><span class="version-badge" id="versionBadge">v0.9.0</span></p>
-          <p class="brand-meta" data-i18n="brandMeta">小大会の総当たり運営</p>
+          <p class="brand-name" lang="en">Mini League Desk</p>
         </div>
       </div>
       <div class="header-actions">
@@ -2134,7 +2137,6 @@
         <div class="panel-head">
           <div>
             <h3 id="settingsTitle" data-i18n="settingsTitle">大会設定</h3>
-            <p data-i18n="settingsLead">大会名と結果の記録方法を決めます。</p>
           </div>
           <button class="button text-link" id="setupEventLibraryButton" type="button" data-i18n="eventLibraryOpen">大会一覧</button>
         </div>
@@ -2172,9 +2174,8 @@
 
         <div class="section-divider"></div>
 
-        <div class="button-row">
+        <div class="setup-secondary">
           <button class="button text-link danger-ghost" id="resetButton" type="button" disabled data-i18n="reset">すべてリセット</button>
-        </div>
         <details class="backup-details">
           <summary data-i18n="backupDetails">バックアップ・復元</summary>
           <div class="backup-detail-actions">
@@ -2182,9 +2183,6 @@
             <button class="button" id="setupImportBackupButton" type="button" data-i18n="backupImport">JSONを読み込む</button>
           </div>
         </details>
-        <div class="save-status">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12l2 2v14H5z"/><path d="M8 4v6h8V4M8 17h8"/></svg>
-          <span data-i18n="autosaveStatus">入力内容はこの端末に自動保存されます。</span>
         </div>
       </section>
 
@@ -2192,19 +2190,11 @@
         <div class="panel-head">
           <div>
             <h3 id="rosterTitle" data-i18n="rosterTitle">参加者一覧</h3>
-            <p data-i18n="rosterLead">追加・編集・並べ替えをここで行います。</p>
           </div>
           <div class="count-badge" aria-live="polite"><strong id="participantCount">0</strong><span data-i18n="people">人</span></div>
         </div>
 
         <div id="rosterContent">
-          <div class="empty-state" id="emptyRoster">
-            <div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.8 19c.5-3.2 2.4-5 5.2-5s4.7 1.8 5.2 5"/><path d="M14.1 15.2c.7-.8 1.6-1.2 2.9-1.2 2.1 0 3.5 1.3 3.9 3.6"/></svg>
-              <strong data-i18n="emptyTitle">まだ参加者がいません</strong>
-              <p data-i18n="emptyBody">下の＋ボタンから参加者を追加してください。</p>
-            </div>
-          </div>
           <div id="rosterWithData" hidden>
             <div class="roster-toolbar">
               <span class="field-note" id="reorderHelp" data-i18n="reorderHelp">ドラッグまたは矢印で順番を調整できます。</span>
@@ -2334,7 +2324,6 @@
           <div class="panel-head">
             <div>
               <h3 id="standingsHeading" data-i18n="standingsHeading">順位</h3>
-              <p data-i18n="standingsLead">結果を入力すると自動で更新されます。</p>
             </div>
           </div>
           <div class="standings-list" id="standingsList" aria-live="polite"></div>
@@ -2345,11 +2334,10 @@
         <div class="panel-head">
           <div>
             <h3 id="fixturesHeading" data-i18n="fixturesHeading">対戦</h3>
-            <p data-i18n="fixturesHeadingLead">未実施・完了を切り替え、任意の試合から結果を入力できます。</p>
           </div>
         </div>
-        <div class="participant-match-panel">
-          <h4 data-i18n="participantMatchesHeading">参加者別の対戦状況</h4>
+        <details class="participant-match-panel">
+          <summary data-i18n="participantMatchesHeading">参加者別の対戦状況</summary>
           <div class="participant-selector">
             <label for="participantMatchSelect" data-i18n="participantSelectLabel">参加者</label>
             <select class="participant-select" id="participantMatchSelect"></select>
@@ -2364,7 +2352,7 @@
               <div class="opponent-list" id="participantCompletedList"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="match-view-switcher" role="group" data-i18n-aria-label="matchViewLabel" aria-label="対戦表示">
           <button class="match-view-button is-active" type="button" data-match-view="rounds" aria-pressed="true" data-i18n="matchViewRounds">対戦一覧</button>
           <button class="match-view-button" type="button" data-match-view="matrix" aria-pressed="false" data-i18n="matchViewMatrix">総当たり表</button>
@@ -2411,7 +2399,7 @@
     </button>
   </nav>
 
-  <footer><span>Mini League Desk</span> · MIT License · <span data-i18n="footer">大会の運営はブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-mini-league-desk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default">
     <span class="app-toast-message" id="appToastMessage"></span>
@@ -2592,6 +2580,18 @@
         <li data-i18n="helpNoteScope">スマホでは下部の進行・対戦・順位で切り替えます。CSV・順位PNG・印刷も端末内で生成できます。</li>
       </ul>
       <p class="dialog-note" data-i18n="helpOffline">配布用HTMLはローカルで直接開いて利用できます。</p>
+      <details class="app-info">
+          <summary>
+            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="buildInfo">アプリ情報</span>
+            <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <dl class="about-list">
+            <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          </dl>
+        </details>
       <!-- APP:HELP:END -->
     </div>
   </dialog>
@@ -2691,26 +2691,25 @@
 
       const translations = {
         ja: {
-          brandMeta: '小大会の総当たり運営',
+          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時',
           helpTitle: '使い方と注意事項', close: '閉じる',
           lead: '総当たりの対戦表に結果を記録すると、現在の順位をその場で自動計算します。',
           localBadge: '完全ローカル処理',
-          settingsTitle: '大会設定', settingsLead: '大会名と結果の記録方法を決めます。',
+          settingsTitle: '大会設定',
           tournamentName: '大会名', tournamentNamePlaceholder: '例：金曜卓球大会',
           resultModeLegend: '結果の記録方法', resultModeShort: '記録方式', modeWinLoss: '勝敗だけ', modeWinLossHelp: '勝ち1、負け0で順位を計算します。', modeWinDrawLoss: '勝ち・引き分け', modeWinDrawLossHelp: '勝ち3、引き分け1、負け0で順位を計算します。', modeScore: '得点を入力', modeScoreHelp: '双方の得点を入力し、○×△と順位を自動判定します。', scoreDrawsAllowed: '同点を引き分けとして認める',
           addParticipant: '参加者を追加', participantName: '参加者名', participantPlaceholder: '例：山田', add: '追加',
           bulkAdd: '複数人をまとめて追加', bulkHelp: '1行に1人ずつ入力してください。空行は無視します。', bulkPlaceholder: '山田\n佐藤\n鈴木', addAll: 'まとめて追加',
           eventLibraryOpen: '大会一覧', eventLibraryTitle: 'この端末の大会', eventLibraryNew: '新しい大会を作る', eventLibraryEmpty: '保存された大会はありません。', eventLibraryNote: '大会はこのブラウザ内に保存されます。端末のデータを消去すると失われるため、必要な大会はJSONでバックアップしてください。', eventLibraryActive: '表示中', eventLibraryOpenAction: '開く', eventLibraryDelete: '削除', eventLibraryDeleteTitle: '大会を削除しますか？', eventLibraryDeleteMessage: '「{name}」をこの端末から削除します。元に戻せないため、必要なら先にJSONバックアップを保存してください。', eventLibraryDeleteAction: '削除する', eventLibraryDeleted: '大会を削除しました。', eventLibraryCreated: '新しい大会を作成できます。', eventLibraryDraft: '準備中', eventLibraryProgress: '{done}/{total}試合終了', eventLibraryInvalid: '保存された大会一覧を読み込めません。データを保護するため、大会の切り替え・削除を停止しました。', eventLibraryNotFound: 'この大会が見つかりません。', eventLibrarySwitchFailed: '大会を切り替えられませんでした。端末の保存領域を確認してください。', eventLibraryImported: '大会を追加しました。', eventLibraryLimit: '保存できる大会の上限に達しました。不要な大会を削除するか、JSONバックアップを保存してください。',
-          reset: 'すべてリセット', backupExport: 'JSONバックアップ', backupImport: 'JSONを読み込む', backupDetails: 'バックアップ・復元', autosaveStatus: '入力内容はこの端末に自動保存されます。', rosterTitle: '参加者一覧', rosterLead: '追加・編集・並べ替えをここで行います。', participantAddActionsLabel: '参加者を追加', people: '人',
-          emptyTitle: 'まだ参加者がいません', emptyBody: '下の＋ボタンから参加者を追加してください。',
+          reset: 'すべてリセット', backupExport: 'JSONバックアップ', backupImport: 'JSONを読み込む', backupDetails: 'バックアップ・復元', rosterTitle: '参加者一覧', participantAddActionsLabel: '参加者を追加', people: '人',
           reorderHelp: 'ドラッグまたは矢印で順番を調整できます。', dragLabel: '{name} をドラッグして並べ替え', shuffle: 'シャッフル', needThree: '参加者を3人以上追加すると確定できます。',
           readyToConfirm: '参加者を確定できます。', confirmParticipants: '参加者を確定', participants: '参加者',
           fixtureKicker: '大会を進行中',
-          matches: '試合', rounds: '巡', overviewCompleted: '終了', fixturesHeading: '対戦', fixturesHeadingLead: '未実施・完了を切り替え、任意の試合から結果を入力できます。', standingsHeading: '順位', standingsLead: '結果を入力すると自動で更新されます。',
+          matches: '試合', rounds: '巡', overviewCompleted: '終了', fixturesHeading: '対戦', standingsHeading: '順位',
           navProgress: '進行', navMatches: '対戦', navStandings: '順位', leagueNavLabel: '大会内ナビゲーション', eventProgressLabel: '大会の進行率', matchFilterLabel: '対戦フィルター', progressHeading: '進行', completedMatches: '完了', remainingMatches: '未実施', progressPercentLabel: '進行率', nextMatch: '次の試合', followingMatches: 'その次', viewPending: '未実施試合を見る', eventComplete: '全試合が終了しました', eventCompleteLead: '最終順位が確定しました。', viewFinalStandings: '最終順位を見る', participantMatchesHeading: '参加者別の対戦状況', participantSelectLabel: '参加者', remainingOpponents: '未実施', completedOpponents: '完了', opponentNone: 'なし', matchViewLabel: '対戦表示', matchViewRounds: '対戦一覧', matchViewMatrix: '総当たり表', matrixRegionLabel: '総当たり表', matrixCaption: '参加者ごとの総当たり対戦表', matrixCorner: '対戦', matrixPending: '—', matrixWinLabel: '勝ち', matrixLossLabel: '負け', matrixCellLabel: '{row} 対 {opponent}: {result}', matrixCellScoreLabel: '{result}、{score}', matrixSelfLabel: '{name} 自身', filterAll: 'すべて', filterPending: '未実施', filterCompleted: '完了', filterEmpty: '該当する試合はありません。', showAllMatches: 'すべての試合を表示', currentResult: '現在', exportOpen: '出力', exportTitle: '大会結果を出力', exportFilename: 'ファイル名', exportFilenameHelp: '拡張子は選んだ形式に合わせて自動で付けます。', exportMatchesCsv: '対戦結果CSV', exportMatchesCsvHelp: '全試合の状態・結果・得点を保存', exportStandingsCsv: '順位CSV', exportStandingsCsvHelp: '現在の順位表を保存', exportStandingsPng: '順位表PNG', exportStandingsPngHelp: '共有しやすい順位表画像を保存', exportPrint: '印刷', exportPrintHelp: '順位と全対戦結果を印刷', exportSaved: 'ファイルを保存しました。', exportImageError: '順位表画像を作成できませんでした。', points: '勝点', csvRound: '巡', csvOrder: '試合順', csvPlayerA: '参加者A', csvPlayerB: '参加者B', csvStatus: '状態', csvScoreA: '得点A', csvScoreB: '得点B', csvResult: '結果', csvWinner: '勝者', csvRank: '順位', csvParticipant: '参加者', csvPlayed: '試合', csvWins: '勝', csvDraws: '分', csvLosses: '敗', csvScoreFor: '得点', csvScoreAgainst: '失点', csvDifference: '得失点差', csvPending: '未実施', csvCompleted: '完了', printStandings: '順位', printResults: '対戦結果', recordNoDraw: '{wins}勝 {losses}敗', recordWithDraw: '{wins}勝 {draws}分 {losses}敗', scoreStats: '得 {for} / 失 {against} / 差 {diff}',
           roundLabel: '第{round}巡', byeLabel: '休み: {name}', versus: 'vs', enterResult: '結果入力', editResult: '修正', completed: '完了', winMark: '勝', drawMark: '分', lossMark: '敗', resultDialogTitle: '試合結果', resultDialogMeta: '第{round}巡 · {a} vs {b}', playerWinChoice: '{name} の勝ち', drawChoice: '引き分け', saveResult: '結果を記録', removeResult: '結果を取り消す', scoreRequired: '両方の得点を0以上の整数で入力してください。', scoreTooLarge: '得点は999999以下で入力してください。', scoreDrawNotAllowed: 'この大会では同点を登録できません。',
           renameEvent: '大会名を変更', renameEventTitle: '大会名を変更', renameEventSave: '変更する', renameEventRequired: '大会名を入力してください。', renameEventSaved: '大会名を変更しました。', backToEdit: '参加者を編集', draftNotice: '大会はこの端末に自動保存されます。',
-          defaultTournament: '新しい大会', footer: '大会の運営はブラウザー内で完結',
+          defaultTournament: '新しい大会',
           requiredName: '参加者名を入力してください。', duplicateName: '同じ参加者名は登録できません。', tooMany: '参加者は最大64人です。',
           bulkEmpty: '追加する参加者名を入力してください。', bulkDuplicate: '重複している名前があります：{names}', bulkTooLong: '80文字を超える参加者名があります。',
           bulkTooMany: '追加すると64人を超えます。', addedOne: '{name} を追加しました。', addedMany: '{count}人を追加しました。',
@@ -2732,26 +2731,25 @@
           helpOffline: '配布用HTMLはローカルで直接開いて利用できます。'
         },
         en: {
-          brandMeta: 'Round-robin desk for small events',
+          buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at',
           helpTitle: 'How to use & notes', close: 'Close',
           lead: 'Record results on the round-robin fixture list and the current standings update immediately.',
           localBadge: 'Fully local processing',
-          settingsTitle: 'Event setup', settingsLead: 'Choose the event name and result-entry mode.',
+          settingsTitle: 'Event setup',
           tournamentName: 'Event name', tournamentNamePlaceholder: 'e.g. Friday Table Tennis',
           resultModeLegend: 'Result entry', resultModeShort: 'Result mode', modeWinLoss: 'Win / loss', modeWinLossHelp: 'A win is 1 point and a loss is 0.', modeWinDrawLoss: 'Win / draw / loss', modeWinDrawLossHelp: 'Win 3, draw 1, loss 0.', modeScore: 'Enter scores', modeScoreHelp: 'Enter both scores to derive ○ / × / △ and the standings.', scoreDrawsAllowed: 'Allow tied scores as draws',
           addParticipant: 'Add participant', participantName: 'Participant name', participantPlaceholder: 'e.g. Alex', add: 'Add',
           bulkAdd: 'Add multiple participants', bulkHelp: 'Enter one participant per line. Blank lines are ignored.', bulkPlaceholder: 'Alex\nJordan\nTaylor', addAll: 'Add all',
           eventLibraryOpen: 'Events', eventLibraryTitle: 'Events on this device', eventLibraryNew: 'Create new event', eventLibraryEmpty: 'No saved events yet.', eventLibraryNote: 'Events are stored in this browser. Clearing browser data may remove them; save a JSON backup for events you need to keep.', eventLibraryActive: 'Current', eventLibraryOpenAction: 'Open', eventLibraryDelete: 'Delete', eventLibraryDeleteTitle: 'Delete this event?', eventLibraryDeleteMessage: 'Delete "{name}" from this device? This cannot be undone. Save a JSON backup first if needed.', eventLibraryDeleteAction: 'Delete', eventLibraryDeleted: 'Event deleted.', eventLibraryCreated: 'Ready to create a new event.', eventLibraryDraft: 'Setup', eventLibraryProgress: '{done}/{total} matches played', eventLibraryInvalid: 'Saved events could not be read. Switching and deletion are disabled to protect existing data.', eventLibraryNotFound: 'This event could not be found.', eventLibrarySwitchFailed: 'Could not switch events. Check available device storage.', eventLibraryImported: 'Event added.', eventLibraryLimit: 'The saved event limit has been reached. Delete an unneeded event or save a JSON backup.',
-          reset: 'Reset all', backupExport: 'JSON backup', backupImport: 'Import JSON', backupDetails: 'Backup & restore', autosaveStatus: 'Your event is saved automatically on this device.', rosterTitle: 'Participants', rosterLead: 'Add, edit, and reorder participants here.', participantAddActionsLabel: 'Add participants', people: 'people',
-          emptyTitle: 'No participants yet', emptyBody: 'Use the + buttons below to add participants.',
+          reset: 'Reset all', backupExport: 'JSON backup', backupImport: 'Import JSON', backupDetails: 'Backup & restore', rosterTitle: 'Participants', participantAddActionsLabel: 'Add participants', people: 'people',
           reorderHelp: 'Drag or use the arrow buttons to adjust the order.', dragLabel: 'Drag to reorder {name}', shuffle: 'Shuffle', needThree: 'Add at least 3 participants to confirm the roster.',
           readyToConfirm: 'The roster is ready to confirm.', confirmParticipants: 'Confirm participants', participants: 'Participants',
           fixtureKicker: 'Event in progress',
-          matches: 'Matches', rounds: 'Rounds', overviewCompleted: 'Played', fixturesHeading: 'Matches', fixturesHeadingLead: 'Switch between pending and completed matches, then enter or edit any result.', standingsHeading: 'Standings', standingsLead: 'Updated automatically after every result.',
+          matches: 'Matches', rounds: 'Rounds', overviewCompleted: 'Played', fixturesHeading: 'Matches', standingsHeading: 'Standings',
           navProgress: 'Progress', navMatches: 'Matches', navStandings: 'Standings', leagueNavLabel: 'Event navigation', eventProgressLabel: 'Event progress', matchFilterLabel: 'Match filter', progressHeading: 'Progress', completedMatches: 'Completed', remainingMatches: 'Pending', progressPercentLabel: 'Progress', nextMatch: 'Next match', followingMatches: 'Following', viewPending: 'View pending matches', eventComplete: 'All matches are complete', eventCompleteLead: 'The final standings are now set.', viewFinalStandings: 'View final standings', participantMatchesHeading: 'Matches by participant', participantSelectLabel: 'Participant', remainingOpponents: 'Pending', completedOpponents: 'Completed', opponentNone: 'None', matchViewLabel: 'Match view', matchViewRounds: 'Match list', matchViewMatrix: 'Round-robin table', matrixRegionLabel: 'Round-robin table', matrixCaption: 'Round-robin table by participant', matrixCorner: 'vs', matrixPending: '—', matrixWinLabel: 'Win', matrixLossLabel: 'Loss', matrixCellLabel: '{row} vs {opponent}: {result}', matrixCellScoreLabel: '{result}, {score}', matrixSelfLabel: '{name} versus self', filterAll: 'All', filterPending: 'Pending', filterCompleted: 'Completed', filterEmpty: 'No matches in this view.', showAllMatches: 'Show all matches', currentResult: 'Current', exportOpen: 'Export', exportTitle: 'Export event results', exportFilename: 'File name', exportFilenameHelp: 'The extension is added automatically for the selected format.', exportMatchesCsv: 'Match results CSV', exportMatchesCsvHelp: 'Save status, result, and scores for every match', exportStandingsCsv: 'Standings CSV', exportStandingsCsvHelp: 'Save the current standings table', exportStandingsPng: 'Standings PNG', exportStandingsPngHelp: 'Save a shareable standings image', exportPrint: 'Print', exportPrintHelp: 'Print standings and all match results', exportSaved: 'File saved.', exportImageError: 'The standings image could not be created.', points: 'Pts', csvRound: 'Round', csvOrder: 'Order', csvPlayerA: 'Participant A', csvPlayerB: 'Participant B', csvStatus: 'Status', csvScoreA: 'Score A', csvScoreB: 'Score B', csvResult: 'Result', csvWinner: 'Winner', csvRank: 'Rank', csvParticipant: 'Participant', csvPlayed: 'Played', csvWins: 'Wins', csvDraws: 'Draws', csvLosses: 'Losses', csvScoreFor: 'For', csvScoreAgainst: 'Against', csvDifference: 'Difference', csvPending: 'Pending', csvCompleted: 'Completed', printStandings: 'Standings', printResults: 'Match results', recordNoDraw: '{wins}W {losses}L', recordWithDraw: '{wins}W {draws}D {losses}L', scoreStats: 'For {for} / Against {against} / Diff {diff}',
           roundLabel: 'Round {round}', byeLabel: 'Bye: {name}', versus: 'vs', enterResult: 'Enter result', editResult: 'Edit', completed: 'Done', winMark: 'W', drawMark: 'D', lossMark: 'L', resultDialogTitle: 'Match result', resultDialogMeta: 'Round {round} · {a} vs {b}', playerWinChoice: '{name} wins', drawChoice: 'Draw', saveResult: 'Save result', removeResult: 'Remove result', scoreRequired: 'Enter both scores as whole numbers of 0 or greater.', scoreTooLarge: 'Scores must be 999999 or lower.', scoreDrawNotAllowed: 'Tied scores are not allowed for this event.',
           renameEvent: 'Rename event', renameEventTitle: 'Rename event', renameEventSave: 'Save name', renameEventRequired: 'Enter an event name.', renameEventSaved: 'Event name updated.', backToEdit: 'Edit participants', draftNotice: 'This event is saved automatically on this device.',
-          defaultTournament: 'New event', footer: 'League management stays in the browser',
+          defaultTournament: 'New event',
           requiredName: 'Enter a participant name.', duplicateName: 'That participant name is already in the roster.', tooMany: 'A maximum of 64 participants is supported.',
           bulkEmpty: 'Enter at least one participant.', bulkDuplicate: 'Duplicate names found: {names}', bulkTooLong: 'One or more participant names exceed 80 characters.',
           bulkTooMany: 'Adding these names would exceed 64 participants.', addedOne: 'Added {name}.', addedMany: 'Added {count} participants.',
@@ -4016,7 +4014,8 @@
         document.querySelectorAll('[data-i18n-title]').forEach(element => { element.title = translate(element.dataset.i18nTitle); });
         document.querySelectorAll('[data-i18n-aria-label]').forEach(element => { element.setAttribute('aria-label', translate(element.dataset.i18nAriaLabel)); });
         document.querySelectorAll('[data-i18n-placeholder]').forEach(element => { element.placeholder = translate(element.dataset.i18nPlaceholder); });
-        $('#languageButton').textContent = language === 'ja' ? 'EN' : '日本語';
+        $('#languageButton').textContent = language === 'ja' ? 'EN' : 'JA';
+        $('#languageButton').title = language === 'ja' ? '英語に切り替え' : 'Switch to Japanese';
         $('#languageButton').setAttribute('aria-label', language === 'ja' ? '英語に切り替え' : 'Switch to Japanese');
         document.title = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         updateResultModeControls();
@@ -4308,7 +4307,6 @@
       function renderRoster() {
         const count = state.participants.length;
         setText('#participantCount', new Intl.NumberFormat(language).format(count));
-        $('#emptyRoster').hidden = count > 0;
         $('#rosterWithData').hidden = count === 0;
         $('#shuffleButton').disabled = count < 2;
         updateResetButton();
@@ -4581,7 +4579,10 @@
             const names = document.createElement('span');
             names.className = 'next-match-names';
             names.textContent = (people.a?.name || '') + ' vs ' + (people.b?.name || '');
-            nextButton.append(round, names);
+            const action = document.createElement('span');
+            action.className = 'next-match-action';
+            action.textContent = translate('enterResult');
+            nextButton.append(round, names, action);
             nextButton.onclick = () => openResultDialog(next.id);
           } else {
             nextButton.disabled = true;
@@ -4775,7 +4776,7 @@
         renderStandings();
         renderParticipantMatchStatus();
         updateBackupButtons();
-        persistEvent();
+        return persistEvent();
       }
 
       function calculateStandings() {
@@ -4950,10 +4951,7 @@
         }
         const dialog = $('#resultDialog');
         dialog.showModal();
-        requestAnimationFrame(() => {
-          if (scoreMode) $('#scoreA').focus({ preventScroll: true });
-          else $('#resultAWin').focus({ preventScroll: true });
-        });
+        (scoreMode ? $('#scoreA') : $('#resultAWin')).focus({ preventScroll: true });
       }
 
       function closeResultDialog() {
@@ -4961,16 +4959,25 @@
         if ($('#resultDialog').open) $('#resultDialog').close();
       }
 
+      function finishResultEdit(match, before, messageKey, tone) {
+        const saved = renderEventViews();
+        const saveWarning = () => translate(storageConflict ? 'storageConflict' : 'saveFailedPersistent');
+        showToast(saved ? translate(messageKey) : saveWarning(), {
+          tone: saved ? tone : 'warning', actionLabel: translate('undo'), duration: saved ? 5000 : 7000,
+          onAction: () => {
+            restoreResult(match, before);
+            const undoSaved = renderEventViews();
+            showToast(undoSaved ? translate('undone') : saveWarning(), { tone: undoSaved ? 'default' : 'warning' });
+          }
+        });
+      }
+
       function commitMatchResult(match, nextResult) {
         const before = copyResult(match);
         const wasCompleted = match.status === 'completed';
         Object.assign(match, nextResult, { status: 'completed' });
         closeResultDialog();
-        renderEventViews();
-        showToast(translate(wasCompleted ? 'resultUpdated' : 'resultSaved'), {
-          tone: 'success', actionLabel: translate('undo'), duration: 5000,
-          onAction: () => { restoreResult(match, before); renderEventViews(); showToast(translate('undone')); }
-        });
+        finishResultEdit(match, before, wasCompleted ? 'resultUpdated' : 'resultSaved', 'success');
       }
 
       function commitChoice(choice) {
@@ -5014,11 +5021,7 @@
         const before = copyResult(match);
         clearMatchResult(match);
         closeResultDialog();
-        renderEventViews();
-        showToast(translate('resultRemoved'), {
-          actionLabel: translate('undo'), duration: 5000,
-          onAction: () => { restoreResult(match, before); renderEventViews(); showToast(translate('undone')); }
-        });
+        finishResultEdit(match, before, 'resultRemoved', 'default');
       }
 
       function renderFixtures() {
@@ -5516,10 +5519,13 @@
       $('#closeResultButton').addEventListener('click', closeResultDialog);
       $('#cancelResultButton').addEventListener('click', closeResultDialog);
       $('#resultDialog').addEventListener('close', () => {
+        // A queued close event may arrive after the next match has opened.
+        if ($('#resultDialog').open) return;
         const matchId = resultReturnMatchId;
         activeMatchId = null;
         resultReturnMatchId = null;
         requestAnimationFrame(() => {
+          if (document.querySelector('dialog[open]')) return;
           const matchButtons = matchId ? Array.from(document.querySelectorAll('[data-match-id="' + matchId + '"]')) : [];
           const matchButton = matchButtons.find(button => button instanceof HTMLElement && !button.closest('[hidden]') && button.offsetParent !== null);
           if (matchButton instanceof HTMLElement) matchButton.focus({ preventScroll: true });
@@ -5528,6 +5534,7 @@
       });
       $('#resultDialog').addEventListener('click', event => {
         const dialog = $('#resultDialog');
+        if (event.target !== dialog) return;
         const rect = dialog.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeResultDialog();
       });
@@ -5536,12 +5543,12 @@
       $('#helpButton').addEventListener('click', () => {
         rememberDialogOpener(helpDialog);
         helpDialog.showModal();
-        requestAnimationFrame(() => $('#closeHelpButton').focus({ preventScroll: true }));
+        $('#closeHelpButton').focus({ preventScroll: true });
       });
       $('#closeHelpButton').addEventListener('click', () => helpDialog.close());
       helpDialog.addEventListener('click', event => {
         const rect = helpDialog.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) helpDialog.close();
+        if (event.target === helpDialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) helpDialog.close();
       });
       helpDialog.addEventListener('close', () => restoreDialogOpener(helpDialog));
 
@@ -5555,7 +5562,10 @@
       if (!archivedEvents() && !unreadableStoredEvent) startupNoticeKey = 'eventLibraryInvalid';
       persistenceReady = true;
       refreshStorageAlert();
-      $('#versionBadge').textContent = `v${APP_CONFIG.version}`;
+      $('#footerVersion').textContent = `v${APP_CONFIG.version}`;
+      $('#buildVersion').textContent = APP_CONFIG.version;
+      const builtAt = new Date(BUILD_MANIFEST.generatedAtUtc);
+      $('#builtAt').textContent = Number.isFinite(builtAt.getTime()) ? builtAt.toISOString().slice(0, 19).replace('T', ' ') + ' UTC' : '—';
       updateStaticLanguage();
       if (startupNoticeKey) {
         queueMicrotask(() => showToast(translate(startupNoticeKey), {

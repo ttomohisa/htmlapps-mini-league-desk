@@ -12,15 +12,52 @@ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()
 try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator('#helpButton').waitFor();
 
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#languageButton').click();
+const title = page.locator('header .brand-name');
+assert.equal(await title.textContent(), 'Mini League Desk');
+const titleStyle = () => title.evaluate(el => {
+  const text = document.createRange(); text.selectNodeContents(el);
+  const box=el.getBoundingClientRect(), ink=text.getBoundingClientRect();
+  return { font:getComputedStyle(el).fontFamily, size:getComputedStyle(el).fontSize, fits:ink.left>=box.left-1 && ink.right<=box.right+1 && ink.right<=document.querySelector('.header-actions').getBoundingClientRect().left };
+});
+const original=await titleStyle();assert.ok(original.fits,label+': full title');
+await page.locator('#languageButton').click();assert.deepEqual(await titleStyle(),original,label+': same title in both languages');await page.locator('#languageButton').click();
 assert.equal((await page.locator('[data-i18n="localBadge"]').textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');if(await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
 assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');
+await page.locator('input[name=resultMode][value=score]').check();
 for(const name of ['Synthetic A','Synthetic B','Synthetic C']){await page.locator('#showParticipantAddButton').click();await page.locator('#participantName').fill(name);await page.locator('#addParticipantButton').click();}await page.locator('#confirmParticipantsButton').click();await page.locator('#fixtureView').waitFor();
+// Move focus within the very same frame as the result dialog opens. The
+// app may set an initial field, but must not later steal the user's selection.
+await page.evaluate(() => { document.querySelector('#nextMatchButton').click(); document.querySelector('#scoreB').focus(); });
+await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+assert.equal(await page.evaluate(()=>document.activeElement.id),'scoreB',label+': keep second score input focused');
+await page.keyboard.press('Escape');assert.equal(await page.locator('#resultDialog').isVisible(),false);
+if (file === 'dist/index.html' && width === 320) {
+  // Failed persistence must not replace the warning with a green "recorded" notification.
+  await page.evaluate(()=>{
+    const write=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){if(k==='mini-league-desk:active-event:v1') throw new DOMException('Full','QuotaExceededError');return write.call(this,k,v);};
+    // Close and reopen in one task. The old close event must not clear the reopened match.
+    const next=document.querySelector('#nextMatchButton');
+    next.click();document.querySelector('#cancelResultButton').click();next.click();
+  });
+  await page.locator('#scoreA').fill('3');await page.locator('#scoreB').fill('1');await page.locator('#scoreB').press('Enter');
+  assert.equal(await page.locator('#progressCompleted').textContent(),'1',label+': unsaved score available for JSON backup');
+  assert.equal(await page.locator('#appToast').getAttribute('data-tone'),'warning',label+': failed save is not reported as a success');
+  assert.equal(await page.locator('#storageAlert').isVisible(),true);
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mini-league-desk:active-event:v1')).event.rounds.flatMap(round=>round.matches).filter(match=>match.status==='completed').length);
+  assert.equal(saved,0);
+}
 if(cfg.nav){assert.equal(await page.locator(cfg.nav).isVisible(),width<=cfg.bp,label+': functional navigation');if(width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);}
 for(const w of [cfg.bp+1,cfg.bp,width]){await page.setViewportSize({width:w,height});assert.equal(await page.locator('body > footer').isVisible(),w>cfg.bp,label+': footer resize');}
 await page.evaluate(()=>scrollTo({left:0,top:0,behavior:'instant'}));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');if(cfg.nav&&width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);
 await page.locator('#helpButton').click();const body=page.locator('#helpDialog .dialog-body');const final=body.locator(':scope > :last-child');await body.evaluate(e=>{e.scrollTop=e.scrollHeight;});const last=await final.evaluate(el=>{const r=el.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});assert.ok(last.top>=last.clipTop-1&&last.bottom<=last.clipBottom+1,label+': Help end '+JSON.stringify(last));assert.ok(await body.evaluate(e=>e.scrollWidth<=e.clientWidth+1),label+': Help width');await bounds(page.locator('#helpDialog .dialog-header'),width,height,label);
 if(file==='dist/index.html'&&[1360,320].includes(width))await page.screenshot({path:path.join(evidence,`${language}-${width}.png`)});
+await final.locator('summary').press('Enter');
+assert.equal(await final.getAttribute('open'),'',label+': keyboard opens app information');
+assert.equal(await page.locator('#buildVersion').textContent(), require('../app.config.json').version);
+assert.match(await page.locator('#builtAt').textContent(),/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC$/);
+await final.locator('summary').press('Enter');
 const box=await page.locator('#helpDialog').boundingBox(),point=[[1,1],[width-1,1],[1,height-1],[width-1,height-1]].find(([x,y])=>x<box.x||x>box.x+box.width||y<box.y||y>box.y+box.height);assert.ok(point,label+': genuine backdrop');const y=await page.evaluate(()=>scrollY);await page.mouse.move(...point);await page.mouse.wheel(0,400);await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>scrollY),y,label+': background locked');
 await page.keyboard.press('Escape');assert.equal(await page.locator('#helpDialog').isVisible(),false);await page.locator('#languageButton').click();await page.locator('#languageButton').click();await page.locator('#helpButton').click();await page.locator('#closeHelpButton').click();assert.equal(await page.locator('#helpDialog').isVisible(),false);
 assert.deepEqual(errors,[],label+': console errors');assert.deepEqual(requests,[],label+': runtime requests');console.log('PASS '+label);
