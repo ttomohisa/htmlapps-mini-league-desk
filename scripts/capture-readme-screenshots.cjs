@@ -52,6 +52,15 @@ const { chromium } = require('playwright');
               throw new Error('Score entry did not close: ' + JSON.stringify({ language, width, a, b, detail }));
             }
           }
+          // Show a realistic handoff: one match is playing and another table is free.
+          const courts = page.locator('#courtBoard');
+          if (!await courts.evaluate(board => board.open)) await courts.locator('summary').click();
+          await page.locator('#courtAdd').click();
+          await page.locator('#courtAdd').click();
+          const firstCourt = page.locator('#courtList [data-court="1"]');
+          await firstCourt.locator('.court-actions button').first().click();
+          await firstCourt.locator('.court-picker button').first().click();
+          await firstCourt.locator('[data-match-id]').waitFor();
           if (language !== await page.locator('html').getAttribute('lang')) await page.locator('#languageButton').click();
           await page.evaluate(async () => { AppToast.dismiss(); await document.fonts.ready; scrollTo({top:0,left:0,behavior:'instant'}); });
           await page.waitForTimeout(170);

@@ -1,11 +1,16 @@
 # Changelog
 
-## 1.1.1
+## 1.2.0
 
+- Assign pending matches to free courts or tables. While two people are playing, they cannot be called to another court. A result or a manual release frees the court; reload and JSON restore keep the other assignments.
+- Add one late entrant without rebuilding the original fixtures or clearing results. The new participant starts on zero points and plays each existing entrant once in extra rounds. Older backups still open in v1.2.0; use this version or newer to reopen a backup containing a late entrant.
+- Print cut-apart A4 match slips for a round, all unrecorded matches, or the current court assignments. The standings-and-results printout remains separate.
+
+- Keep the **Backup & restore** button in place when opening or closing its controls, both during setup and during play.
 - Keep the setup and participant panels while removing the oversized empty roster and repeated instructions. Make the next match’s result-entry action clearer; expand individual opponent lists on demand.
 - Use the same header wordmark in both languages. Keep the desktop local-processing badge in place. Show the version, MIT license and UTC build time in Help and retain a concise desktop footer.
 - Keep focus in the selected score field and accept keyboard submission even when a result is reopened immediately after cancelling.
-- If a result cannot be saved, keep a warning visible instead of displaying a success message. The edited result can still be backed up as JSON before closing the page. Tournament rules, saved events, and the backup format are unchanged.
+- If a result cannot be saved, keep a warning visible instead of displaying a success message. The edited result can still be backed up as JSON before closing the page.
 
 ## 1.1.0
 

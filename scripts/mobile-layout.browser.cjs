@@ -5,6 +5,51 @@ const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
 const cfg={"slug": "mini-league-desk", "bp": 600, "nav": "#leagueBottomBar"};
 const evidence=path.resolve('test-results/mobile-layout');
 async function bounds(locator,width,height,label,vertical=true){const r=await locator.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1&&(!vertical||(r.y>=-1&&r.y+r.height<=height+1)),label+': bounds '+JSON.stringify(r));}
+// Expanding a secondary panel must not move either its control or the viewport.
+async function stableBackup(page,stage,label) {
+  const trigger=page.locator(stage==='setup'?'.setup-secondary [data-i18n="backupDetails"]':'.fixture-overview-tools [data-i18n="backupDetails"]');
+  await trigger.scrollIntoViewIfNeeded();
+  const position=()=>trigger.evaluate(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,scrollX,scrollY];});
+  const settle=()=>page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+  await settle();const before=await position();
+  const check=async phase=>{await settle();const after=await position();after.forEach((v,i)=>assert.ok(Math.abs(before[i]-v)<=1,label+' '+stage+' backup '+phase+': '+before+' -> '+after));};
+  await trigger.click();await check('opened');
+  const exportBtn=page.locator(stage==='setup'?'#setupExportBackupButton':'#exportBackupButton');
+  assert.equal(await exportBtn.isVisible(),true);
+  await trigger.press('Space');await check('closed');assert.equal(await exportBtn.isVisible(),false);
+}
+// Exercise the three new event workflows together on a real offline build.
+async function combinedEvent(page,label) {
+  const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mini-league-desk:active-event:v1')).event);
+  const seat=async n=>{
+    const row=page.locator('[data-court="'+n+'"]');
+    await row.locator('button').first().click();
+    await row.locator('.court-picker button.primary').click();
+  };
+  await page.locator('#courtBoard summary').click();await page.locator('#courtAdd').click();await seat(1);
+  const original=await read(), firstId=original.courts[0];
+  await page.locator('#lateEntrantButton').click();await page.locator('#lateEntrantName').fill('Synthetic D');
+  await page.locator('#lateEntrantName').press('Enter');
+  const added=await read();
+  assert.deepEqual(added.rounds.slice(0,original.rounds.length),original.rounds,label+': original schedule stays intact');
+  assert.deepEqual(added.courts,original.courts);
+  await page.locator('#courtAdd').click();await seat(2);
+  const running=await read(), matches=running.rounds.flatMap(r=>r.matches);
+  assert.equal(new Set(running.courts).size,2);assert.equal(running.courts[0],firstId);
+  const pairs=running.courts.map(id=>matches.find(m=>m.id===id));
+  assert.equal(new Set(pairs.flatMap(m=>[m.participantAId,m.participantBId])).size,4);
+  await page.reload();assert.deepEqual((await read()).courts,running.courts,label+': reload keeps both courts');
+  await page.locator('#openExportButton').click();await page.locator('#slipScope').selectOption('assigned');
+  await page.evaluate(()=>{window.print=()=>{window.__testPrintCount=(window.__testPrintCount||0)+1;};});
+  await page.locator('#printSlipsButton').click();
+  assert.equal(await page.locator('#printSheet .match-slip').count(),2);
+  assert.equal(await page.evaluate(()=>window.__testPrintCount),1);
+  assert.deepEqual((await read()).rounds,running.rounds,label+': printing does not record results');
+  await page.locator('[data-court="1"] [data-match-id]').click();
+  await page.locator('#scoreA').fill('2');await page.locator('#scoreB').fill('1');await page.locator('#scoreB').press('Enter');
+  assert.deepEqual((await read()).courts,[null,running.courts[1]],label+': score frees only its court');
+  await page.locator('#appToastAction').click();assert.deepEqual((await read()).courts,running.courts,label+': undo restores original court');
+}
 async function main(){fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch();
 try{const cases=[];for(const language of ['ja','en'])for(const [width,height]of [[1360,900],[cfg.bp+1,568],[cfg.bp,568],[320,568],[393,252]])cases.push({file:'dist/index.html',language,width,height});cases.push({file:'dist/index.self-extract.html',language:'en',width:360,height:640},{file:cfg.slug+'.html',language:'ja',width:1360,height:900});
 for(const {file,language,width,height}of cases){const context=await browser.newContext({viewport:{width,height},locale:language,reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[],label=`${file} ${language} ${width}x${height}`;
@@ -23,8 +68,10 @@ const original=await titleStyle();assert.ok(original.fits,label+': full title');
 await page.locator('#languageButton').click();assert.deepEqual(await titleStyle(),original,label+': same title in both languages');await page.locator('#languageButton').click();
 assert.equal((await page.locator('[data-i18n="localBadge"]').textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');if(await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
 assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');
+await stableBackup(page,'setup',label);
 await page.locator('input[name=resultMode][value=score]').check();
 for(const name of ['Synthetic A','Synthetic B','Synthetic C']){await page.locator('#showParticipantAddButton').click();await page.locator('#participantName').fill(name);await page.locator('#addParticipantButton').click();}await page.locator('#confirmParticipantsButton').click();await page.locator('#fixtureView').waitFor();
+await stableBackup(page,'fixture',label);
 // Move focus within the very same frame as the result dialog opens. The
 // app may set an initial field, but must not later steal the user's selection.
 await page.evaluate(() => { document.querySelector('#nextMatchButton').click(); document.querySelector('#scoreB').focus(); });
@@ -60,6 +107,7 @@ assert.match(await page.locator('#builtAt').textContent(),/^\d{4}-\d{2}-\d{2} \d
 await final.locator('summary').press('Enter');
 const box=await page.locator('#helpDialog').boundingBox(),point=[[1,1],[width-1,1],[1,height-1],[width-1,height-1]].find(([x,y])=>x<box.x||x>box.x+box.width||y<box.y||y>box.y+box.height);assert.ok(point,label+': genuine backdrop');const y=await page.evaluate(()=>scrollY);await page.mouse.move(...point);await page.mouse.wheel(0,400);await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>scrollY),y,label+': background locked');
 await page.keyboard.press('Escape');assert.equal(await page.locator('#helpDialog').isVisible(),false);await page.locator('#languageButton').click();await page.locator('#languageButton').click();await page.locator('#helpButton').click();await page.locator('#closeHelpButton').click();assert.equal(await page.locator('#helpDialog').isVisible(),false);
+if(file==='dist/index.html'&&width===cfg.bp+1)await combinedEvent(page,label);
 assert.deepEqual(errors,[],label+': console errors');assert.deepEqual(requests,[],label+': runtime requests');console.log('PASS '+label);
 }catch(e){await page.screenshot({path:path.join(evidence,'failure.png')}).catch(()=>{});throw new Error(label+': '+e.message,{cause:e});}finally{await context.close();}}
 }finally{await browser.close();}}

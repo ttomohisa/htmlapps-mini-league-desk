@@ -96,8 +96,10 @@ test('compact intro, backup disclosure and smartphone layout contracts', () => {
   assert.doesNotMatch(source, /id="heroTitle"/);
   assert.match(source, /id="pageIntro" class="page-intro"/);
   assert.match(source, /\$\('#pageIntro'\)\.hidden = inEvent/);
-  assert.equal((source.match(/<details class="backup-details/g) || []).length, 2);
-  assert.equal((source.match(/<summary data-i18n="backupDetails">/g) || []).length, 2);
+  for (const prefix of ['setup','fixture']) {
+    assert.match(source, new RegExp('class="backup-toggle" id="'+prefix+'BackupToggle" aria-expanded="false" aria-controls="'+prefix+'BackupPanel"'));
+    assert.match(source, new RegExp('<div id="'+prefix+'BackupPanel" hidden>'));
+  }
   for (const id of ['setupExportBackupButton','setupImportBackupButton','exportBackupButton','importBackupButton']) {
     assert.match(source, new RegExp('id="' + id + '"'));
   }
@@ -173,7 +175,7 @@ test('event overview is a compact header with essential information and intact a
     'backToEditButton','openExportButton','exportBackupButton','importBackupButton']) {
     assert.match(hero, new RegExp('id="' + id + '"'), id);
   }
-  assert.match(hero, /<details class="backup-details fixture-backup-details">[\s\S]*?<p class="fixture-save-status"/);
+  assert.match(hero, /id="fixtureBackupPanel" hidden>[\s\S]*?<p class="fixture-save-status"/);
   assert.match(hero, /class="fixture-kicker sr-only"/);
   const style = source.split('/* Compact event overview: two deliberate rows rather than a stack of cards. */')[1].split('@media print')[0];
   assert.match(style, /\.fixture-hero\s*\{[\s\S]*?padding: 16px 20px 12px/);

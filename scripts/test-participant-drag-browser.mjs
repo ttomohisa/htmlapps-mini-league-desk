@@ -405,9 +405,9 @@ try {
       "(() => {" +
       "const hero=document.querySelector('.fixture-hero');" +
       "const styles=getComputedStyle(hero);" +
-      "const details=hero.querySelector('.fixture-backup-details');" +
+      "const toggle=hero.querySelector('#fixtureBackupToggle');" +
       "return {height:hero.getBoundingClientRect().height,border:styles.borderTopWidth," +
-      "backupClosed:!details.open,toolbar:!!hero.querySelector('.fixture-overview-toolbar')};" +
+      "backupClosed:toggle?.getAttribute('aria-expanded')==='false',toolbar:!!hero.querySelector('.fixture-overview-toolbar')};" +
       "})()",
     returnByValue: true
   });
