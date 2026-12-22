@@ -6,18 +6,10 @@ $SourcePath = Join-Path $Root "src\index.template.html"
 $source = Get-Content -Raw -Encoding UTF8 $SourcePath
 
 $required = @(
-  "participant-add-row",
-  "min-height: 84px",
-  '.participant-add-row[aria-expanded="true"] { display: none; }',
-  "details.participant-bulk-details",
-  "border-top: 0",
-  "const added = addParticipant",
-  "setParticipantAddOpen(false)",
-  'id="showParticipantAddButton"',
-  'id="participantAddPanel"',
+  'id="participantForm"',
+  'id="addParticipantButton"',
+  'id="setupOptions"',
   'id="bulkDetails"',
-  "participant-bulk-details",
-  "function setParticipantAddOpen",
   "function startParticipantEdit",
   "function commitParticipantEdit",
   "participant-edit-input",
@@ -61,27 +53,18 @@ if (-not $source.Contains('id="pageIntro" class="page-intro"')) {
   throw "The compact page introduction is missing."
 }
 
-$settingsStart = $source.IndexOf('<section class="panel" aria-labelledby="settingsTitle">')
-$rosterStart = $source.IndexOf('<section class="panel" aria-labelledby="rosterTitle">')
-if ($settingsStart -lt 0 -or $rosterStart -lt 0 -or $rosterStart -le $settingsStart) {
-  throw "Setup panels could not be located."
+$formStart = $source.IndexOf('id="participantForm"')
+$optionsStart = $source.IndexOf('id="setupOptions"')
+$startButton = $source.IndexOf('id="confirmParticipantsButton"')
+$listStart = $source.IndexOf('id="rosterList"')
+if ($formStart -lt 0 -or $formStart -gt $optionsStart -or $startButton -gt $listStart) {
+  throw "The name field and start action must be available before optional settings or a long roster."
 }
-$settingsBlock = $source.Substring($settingsStart, $rosterStart - $settingsStart)
-if ($settingsBlock.Contains('id="participantForm"') -or $settingsBlock.Contains('id="bulkParticipants"')) {
-  throw "Participant add forms must not remain in the event-settings panel."
+if ($source.Contains('id="showParticipantAddButton"')) {
+  throw "Single entry must not require a preliminary button."
 }
-
-$rosterEnd = $source.IndexOf('</section>', $rosterStart)
-if ($rosterEnd -lt 0) { throw "Participant panel end could not be located." }
-$rosterBlock = $source.Substring($rosterStart, $rosterEnd - $rosterStart)
-foreach ($token in @('id="showParticipantAddButton"','id="bulkDetails"','id="participantForm"','id="bulkParticipants"')) {
-  if (-not $rosterBlock.Contains($token)) { throw "Participant panel is missing: $token" }
-}
-if ($rosterBlock.Contains('id="showBulkAddButton"') -or $rosterBlock.Contains('id="bulkAddPanel"')) {
-  throw "Bulk add must use the disclosure-style details UI rather than a second add button."
-}
-if (-not $rosterBlock.Contains('class="participant-add-row"')) {
-  throw "Single participant add must use one full-width dashed add card."
+if ($source -notmatch '<details[^>]+id="bulkDetails"') {
+  throw "Bulk entry must remain available without blocking individual entry."
 }
 
 if (-not $source.Contains("candidate.id !== participantId")) {

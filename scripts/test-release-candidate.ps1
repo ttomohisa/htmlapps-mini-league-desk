@@ -116,7 +116,9 @@ $screenshots = @(
   @{ Path = "assets\screenshot.png"; Width = 1440; Height = 1000 },
   @{ Path = "assets\screenshot-mobile.png"; Width = 390; Height = 844 },
   @{ Path = "assets\screenshot-en.png"; Width = 1440; Height = 1000 },
-  @{ Path = "assets\screenshot-mobile-en.png"; Width = 390; Height = 844 }
+  @{ Path = "assets\screenshot-mobile-en.png"; Width = 390; Height = 844 },
+  @{ Path = "assets\setup-mobile.png"; Width = 390; Height = 844 },
+  @{ Path = "assets\setup-mobile-en.png"; Width = 390; Height = 844 }
 )
 
 foreach ($shot in $screenshots) {

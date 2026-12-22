@@ -7,7 +7,8 @@
 - Print cut-apart A4 match slips for a round, all unrecorded matches, or the current court assignments. The standings-and-results printout remains separate.
 
 - Keep the **Backup & restore** button in place when opening or closing its controls, both during setup and during play.
-- Keep the setup and participant panels while removing the oversized empty roster and repeated instructions. Make the next match’s result-entry action clearer; expand individual opponent lists on demand.
+- Start by entering names. Once the roster is ready, the start button sits beside the match count. Event name and scoring are optional; the next match and the result action lead the running event view.
+- Keep adding a late entrant separate from rebuilding the draw. Group print options separately from PNG/CSV downloads.
 - Use the same header wordmark in both languages. Keep the desktop local-processing badge in place. Show the version, MIT license and UTC build time in Help and retain a concise desktop footer.
 - Keep focus in the selected score field and accept keyboard submission even when a result is reopened immediately after cancelling.
 - If a result cannot be saved, keep a warning visible instead of displaying a success message. The edited result can still be backed up as JSON before closing the page.

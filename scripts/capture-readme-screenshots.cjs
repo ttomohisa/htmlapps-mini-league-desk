@@ -21,10 +21,16 @@ const { chromium } = require('playwright');
         page.on('pageerror', error => errors.push(error.message));
         try {
           await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+          if (language !== await page.locator('html').getAttribute('lang')) await page.locator('#languageButton').click();
+          await page.locator('#participantName').waitFor({state:'visible'});
+          await page.evaluate(() => document.fonts.ready);
+          const setupName = `setup${mobile ? '-mobile' : ''}${language === 'en' ? '-en' : ''}.png`;
+          await page.screenshot({path:path.join(output, setupName)});
+
+          if (!await page.locator('#setupOptions').evaluate(el => el.open)) await page.locator('#setupOptions > summary').click();
           await page.locator('#tournamentName').fill(language === 'ja' ? '週末ミニリーグ' : 'Weekend League');
           await page.locator('input[name="resultMode"][value="score"]').check();
           for (const name of (language === 'ja' ? ['佐藤', '青木', '伊藤', '田中'] : ['Alice', 'Ben', 'Chris', 'Dana'])) {
-            await page.locator('#showParticipantAddButton').click();
             await page.locator('#participantName').fill(name);
             await page.locator('#participantForm button[type="submit"]').click();
           }
@@ -53,12 +59,8 @@ const { chromium } = require('playwright');
             }
           }
           // Show a realistic handoff: one match is playing and another table is free.
-          const courts = page.locator('#courtBoard');
-          if (!await courts.evaluate(board => board.open)) await courts.locator('summary').click();
-          await page.locator('#courtAdd').click();
-          await page.locator('#courtAdd').click();
+          await page.locator('#courtEnable').click();
           const firstCourt = page.locator('#courtList [data-court="1"]');
-          await firstCourt.locator('.court-actions button').first().click();
           await firstCourt.locator('.court-picker button').first().click();
           await firstCourt.locator('[data-match-id]').waitFor();
           if (language !== await page.locator('html').getAttribute('lang')) await page.locator('#languageButton').click();

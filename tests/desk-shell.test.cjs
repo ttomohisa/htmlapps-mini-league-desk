@@ -14,7 +14,12 @@ test('the fixed brand is language-independent and build metadata is in Help and 
 test('the roster actions and match list do not sit underneath empty or unbounded explanatory panels', () => {
   assert.doesNotMatch(html, /id="emptyRoster"/);
   assert.match(html, /<details class="participant-match-panel">\s*<summary[^>]+participantMatchesHeading/);
-  assert.match(html, /id="showParticipantAddButton"/);
+  const setup = html.slice(html.indexOf('<section id="setupView"'), html.indexOf('<section id="fixtureView"'));
+  assert.doesNotMatch(setup, /showParticipantAddButton/);
+  assert.ok(setup.indexOf('id="participantForm"') < setup.indexOf('id="setupOptions"'));
+  assert.ok(setup.indexOf('id="confirmParticipantsButton"') < setup.indexOf('id="rosterList"'));
+  assert.match(setup, /<details[^>]+id="setupOptions"[^>]*>\s*<summary/);
+  assert.match(setup, /<label[^>]+for="participantName"/);
 });
 test('the initial score focus is set before a user can move to the second field', () => {
   const snippet = html.match(/function openResultDialog\([\s\S]+?function closeResultDialog/)[0];

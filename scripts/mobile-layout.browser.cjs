@@ -23,17 +23,33 @@ async function combinedEvent(page,label) {
   const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mini-league-desk:active-event:v1')).event);
   const seat=async n=>{
     const row=page.locator('[data-court="'+n+'"]');
-    await row.locator('button').first().click();
+    if (!await row.locator('.court-picker').isVisible()) await row.locator('.court-actions button').first().click();
     await row.locator('.court-picker button.primary').click();
   };
-  await page.locator('#courtBoard summary').click();await page.locator('#courtAdd').click();await seat(1);
+  // Completing a match from Progress must not move focus down to its list row.
+  await page.locator('#nextMatchButton').click();await page.locator('#scoreA').fill('2');await page.locator('#scoreB').fill('1');await page.locator('#scoreB').press('Enter');
+  await page.waitForFunction(()=>document.activeElement.id==='nextMatchButton');
+  await page.locator('#appToastAction').click();
+  // Matrix focus must return to the same player's side, not the mirrored cell.
+  await page.locator('[data-match-view="matrix"]').click();
+  const cell=page.locator('.matrix-cell-button').last(), gameId=await cell.getAttribute('data-match-id'), rowId=await cell.getAttribute('data-matrix-row');
+  await cell.click();await page.locator('#scoreA').fill('2');await page.locator('#scoreB').fill('1');await page.locator('#scoreB').press('Enter');
+  await page.waitForFunction(([game,row])=>document.activeElement.dataset.matchId===game&&document.activeElement.dataset.matrixRow===row,[gameId,rowId]);
+  await page.locator('#appToastAction').click();
+  await page.locator('[data-match-view="rounds"]').click();
+  await page.locator('#courtEnable').click();assert.deepEqual((await read()).courts,[null,null]);
+  await page.locator('#courtAdd').click();await page.locator('#courtRemove').click();
+  await page.locator('#courtDisable').click();assert.deepEqual((await read()).courts ?? [],[]);
+  await page.locator('#courtEnable').click();await seat(1);
+  assert.equal(await page.locator('#courtDisable').isDisabled(),true);
+
   const original=await read(), firstId=original.courts[0];
   await page.locator('#lateEntrantButton').click();await page.locator('#lateEntrantName').fill('Synthetic D');
   await page.locator('#lateEntrantName').press('Enter');
   const added=await read();
   assert.deepEqual(added.rounds.slice(0,original.rounds.length),original.rounds,label+': original schedule stays intact');
   assert.deepEqual(added.courts,original.courts);
-  await page.locator('#courtAdd').click();await seat(2);
+  await seat(2);
   const running=await read(), matches=running.rounds.flatMap(r=>r.matches);
   assert.equal(new Set(running.courts).size,2);assert.equal(running.courts[0],firstId);
   const pairs=running.courts.map(id=>matches.find(m=>m.id===id));
@@ -48,6 +64,7 @@ async function combinedEvent(page,label) {
   await page.locator('[data-court="1"] [data-match-id]').click();
   await page.locator('#scoreA').fill('2');await page.locator('#scoreB').fill('1');await page.locator('#scoreB').press('Enter');
   assert.deepEqual((await read()).courts,[null,running.courts[1]],label+': score frees only its court');
+  await page.waitForFunction(()=>document.activeElement.closest('[data-court]')?.dataset.court==='1');
   await page.locator('#appToastAction').click();assert.deepEqual((await read()).courts,running.courts,label+': undo restores original court');
 }
 async function main(){fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch();
@@ -68,9 +85,23 @@ const original=await titleStyle();assert.ok(original.fits,label+': full title');
 await page.locator('#languageButton').click();assert.deepEqual(await titleStyle(),original,label+': same title in both languages');await page.locator('#languageButton').click();
 assert.equal((await page.locator('[data-i18n="localBadge"]').textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');if(await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
 assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');
+assert.equal(await page.locator('#participantName').isVisible(),true,label+': direct participant entry');
+assert.equal(await page.locator('#confirmParticipantsButton').isDisabled(),true,label+': empty roster cannot start');
+if (height >= 500) await bounds(page.locator('#participantName'),width,height,label+': first screen name entry');
 await stableBackup(page,'setup',label);
+if (!await page.locator('#setupOptions').evaluate(el=>el.open)) await page.locator('#setupOptions > summary').click();
 await page.locator('input[name=resultMode][value=score]').check();
-for(const name of ['Synthetic A','Synthetic B','Synthetic C']){await page.locator('#showParticipantAddButton').click();await page.locator('#participantName').fill(name);await page.locator('#addParticipantButton').click();}await page.locator('#confirmParticipantsButton').click();await page.locator('#fixtureView').waitFor();
+const nameInput=page.locator('#participantName'),start=page.locator('#confirmParticipantsButton');
+for(const [i,name] of ['Synthetic A','Synthetic B','Synthetic C'].entries()){
+  await nameInput.fill(name);
+  if (i===1) await page.locator('#addParticipantButton').click(); else await nameInput.press('Enter');
+  assert.ok(await nameInput.evaluate(el=>el===document.activeElement&&el.value===''),label+': next name immediately');
+  assert.equal(await start.isEnabled(),i===2);
+}
+assert.equal(await page.locator('#startHelp').innerText(),language==='ja'?'3人・全3試合':'3 people · 3 matches');
+await nameInput.fill('Not yet added');await start.click();assert.ok(await nameInput.evaluate(el=>el===document.activeElement&&el.value==='Not yet added'));
+await nameInput.press('Escape');assert.equal(await nameInput.inputValue(),'');
+await start.click();await page.locator('#fixtureView').waitFor();
 await stableBackup(page,'fixture',label);
 // Move focus within the very same frame as the result dialog opens. The
 // app may set an initial field, but must not later steal the user's selection.
@@ -107,6 +138,33 @@ assert.match(await page.locator('#builtAt').textContent(),/^\d{4}-\d{2}-\d{2} \d
 await final.locator('summary').press('Enter');
 const box=await page.locator('#helpDialog').boundingBox(),point=[[1,1],[width-1,1],[1,height-1],[width-1,height-1]].find(([x,y])=>x<box.x||x>box.x+box.width||y<box.y||y>box.y+box.height);assert.ok(point,label+': genuine backdrop');const y=await page.evaluate(()=>scrollY);await page.mouse.move(...point);await page.mouse.wheel(0,400);await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>scrollY),y,label+': background locked');
 await page.keyboard.press('Escape');assert.equal(await page.locator('#helpDialog').isVisible(),false);await page.locator('#languageButton').click();await page.locator('#languageButton').click();await page.locator('#helpButton').click();await page.locator('#closeHelpButton').click();assert.equal(await page.locator('#helpDialog').isVisible(),false);
+if(file==='dist/index.html' && [320,1360].includes(width)) {
+  const manage=page.locator('#fixtureManageToggle'), backup=page.locator('#fixtureBackupToggle');
+  const afterFrames=()=>page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+  assert.ok(await page.locator('#lateEntrantButton').isVisible() && await page.locator('#openExportButton').isVisible());
+  assert.equal(await page.locator('#backToEditButton').isVisible(),false);
+  await manage.scrollIntoViewIfNeeded(); await afterFrames();
+  const pos=()=>manage.evaluate(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,scrollY]});
+  const before=await pos();await manage.press('Enter');await afterFrames();
+  assert.deepEqual(await pos(),before,label+': manage disclosure stays in place');
+  assert.equal(await page.locator('#renameEventButton').isVisible(),true);
+  await page.locator('#renameEventButton').click();await page.locator('#renameEventInput').fill('Temporary');
+  await page.keyboard.press('Escape'); await afterFrames();
+  assert.equal(await page.locator('#renameEventDialog').isVisible(),false);
+  assert.notEqual(await page.locator('#fixtureTitle').textContent(),'Temporary');
+  await backup.click();assert.equal(await manage.getAttribute('aria-expanded'),'false');
+  assert.equal(await page.locator('#fixtureBackupPanel').isVisible(),true);await backup.click();
+}
+if(file==='dist/index.html' && height===252) {
+  // On very short screens the temporary Undo must not cover a court action or the tabs.
+  await page.locator('#courtEnable').click();
+  await page.locator('[data-court="1"] .court-picker .primary').click();
+  await page.locator('#appToast.show').waitFor();
+  const toast=await page.locator('#appToast').boundingBox(), header=await page.locator('.header-inner').boundingBox(), tools=await page.locator('.header-actions').boundingBox();
+  assert.ok(toast.y+toast.height<=header.y+header.height+1 && toast.x+toast.width<=tools.x+1,label+': Undo stays within the brand area');
+  await page.locator('#appToastAction').click();
+  assert.equal(await page.locator('#courtDisable').isEnabled(),true,label+': Undo is still available');
+}
 if(file==='dist/index.html'&&width===cfg.bp+1)await combinedEvent(page,label);
 assert.deepEqual(errors,[],label+': console errors');assert.deepEqual(requests,[],label+': runtime requests');console.log('PASS '+label);
 }catch(e){await page.screenshot({path:path.join(evidence,'failure.png')}).catch(()=>{});throw new Error(label+': '+e.message,{cause:e});}finally{await context.close();}}

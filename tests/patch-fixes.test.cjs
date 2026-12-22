@@ -128,7 +128,7 @@ test('visual hierarchy uses cards only for the main sections', () => {
   const css=source.slice(start, end);
   for (const selector of ['.panel, .league-page, .ready-view', '.result-mode-card', '.participant',
     '.fixture-hero', '.round-card', '.match-row', '.standing-row', '.next-match-card',
-    '.next-match-button', '.participant-match-panel', '.opponent-group']) {
+    '#nextMatchButton', '.participant-match-panel', '.opponent-group']) {
     assert.ok(css.includes(selector), 'Missing flattened visual treatment: '+selector);
   }
   assert.match(css, /\.next-match-card, \.completion-card[\s\S]*?background: #eaf4ee/);
@@ -153,9 +153,11 @@ test('event overview keeps one clear outer boundary without nested stat cards', 
 
 test('quiet secondary actions and real mobile-page scroll target', () => {
   for (const id of ['backToEditButton','openExportButton','shuffleButton',
-    'viewPendingButton','viewFinalStandingsButton','completionExportButton']) {
-    assert.match(source, new RegExp('class="button text-link" id="' + id + '"'));
+    'viewPendingButton','completionExportButton']) {
+    assert.match(source, new RegExp('<button[^>]*id="' + id + '"[^>]*type="button"'));
   }
+  assert.match(source, /class="button primary" id="nextMatchButton"/);
+  assert.match(source, /class="button primary" id="viewFinalStandingsButton"/);
   assert.match(source, /id="confirmParticipantsButton" type="button"/);
   assert.match(source, /const page = document\.getElementById\(button\.dataset\.mobilePageTarget\)/);
   assert.match(source, /page\.getBoundingClientRect\(\)\.top \+ window\.scrollY - headerHeight - 12/);

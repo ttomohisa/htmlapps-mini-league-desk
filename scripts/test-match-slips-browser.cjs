@@ -7,6 +7,7 @@ const out=path.resolve('test-results/match-slips');fs.mkdirSync(out,{recursive:t
 try{for(const [locale,width,mode] of [['en',1280,'score'],['ja',320,'winDrawLoss'],['en',390,'winLoss']]){
  const c=await b.newContext({locale,viewport:{width,height:810},reducedMotion:'reduce'}),p=await c.newPage(),errors=[]; p.on('pageerror',e=>errors.push(e.message)); await p.addInitScript(()=>{window.print=()=>{window.printCalls=(window.printCalls||0)+1}});
  await p.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+ if (!await p.locator('#setupOptions').evaluate(el=>el.open)) await p.locator('#setupOptions > summary').click();
  await p.locator('#tournamentName').fill('Local Mixed League');
  await p.locator('input[name=resultMode][value='+mode+']').check();
  await p.locator('#bulkDetails summary').click();

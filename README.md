@@ -18,13 +18,13 @@ GitHub Pages delivers the initial HTML. After it loads, event names, participant
 
 [![Mini League Desk screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-mini-league-desk/)
 
-Smartphone screenshot: [assets/screenshot-mobile-en.png](assets/screenshot-mobile-en.png)
+Phone screenshots: [entering participants](assets/setup-mobile-en.png) · [running two courts](assets/screenshot-mobile-en.png)
 
 ## Running the event
 
-- **Two tables, one organizer:** Open **Progress → Courts & tables**, add the tables you have, then select a match for each free table and start it. The list leaves out anyone already playing. Entering a result frees the table; release an assignment if a match was called by mistake. Assignments survive a reload.
+- **Two tables, one organizer:** On **Progress**, choose **Use two courts**. Each free court offers a match; keep the suggested pair or select a different one, then choose **Start match**. The list leaves out anyone already playing. Entering a result frees the table; release an assignment if a match was called by mistake. Assignments survive a reload.
 - **Someone arrives late:** Choose **Add a late entrant** in the event toolbar, not the setup editor. If five people have already started, adding a sixth appends five matches, one against each original player. Their fixtures and recorded scores stay as they were. The newcomer starts on zero points.
-- **Paper scoring at the table:** In **Export → Match slips**, select a round, all unrecorded matches or the matches assigned to courts. Check the count and print four cut-apart slips per A4 page. Each slip identifies the match and leaves space for the result. The app does not read completed slips; enter the results when the slips come back.
+- **Paper scoring at the table:** In **Print & export → Match slips**, select a round, all unrecorded matches or the matches assigned to courts. Check the count and print four cut-apart slips per A4 page. Each slip identifies the match and leaves space for the result. The app does not read completed slips; enter the results when the slips come back.
 
 ## Features
 
@@ -32,8 +32,8 @@ Smartphone screenshot: [assets/screenshot-mobile-en.png](assets/screenshot-mobil
 - **Use the whole-event round-robin table** — Switch between match list and participant × participant matrix views. Cells show **○ = win, × = loss, △ = draw, — = pending**.
 - **Keep scores as well as outcomes** — In score-entry mode, the matrix keeps the result symbol and shows the row participant's score underneath, such as **○ / 3–1** and **× / 1–3**.
 - **See what needs attention next** — Progress, suggested next matches, remaining opponents, completed matches, and live standings stay available during the event.
-- **Correct results without rebuilding** — Edit or remove recorded results, rename the event, and use Undo for supported actions. To add someone after play starts, use the late-arrival action. If you choose to return to participant editing, confirming the warning clears the existing results immediately, before you edit a name.
-- **Keep and move event data locally** — Events are saved in this browser and can be switched through **Events**. Use JSON backups to move important events to another device.
+- **Correct results without rebuilding** — Edit or remove recorded results, rename the event, and use Undo for supported actions. To add someone after play starts, use the late-arrival action. Do not use **Manage event → Rebuild schedule** for a late arrival: confirming the warning clears the existing results and court assignments.
+- **Keep and move event data locally** — Events are saved in this browser. During play, switch through **Manage event → Saved events**. Use JSON backups to move important events to another device.
 - **Export results** — Save results or standings as CSV, save a standings PNG, or print the standings and results together. This summary is separate from the blank match slips.
 - **Use it on desktop or phone** — Japanese / English UI, smartphone bottom navigation, narrow-screen handling, visible keyboard focus, and accessible labels are included.
 - **Run without runtime network dependencies** — The standalone build uses CSP `connect-src 'none'` and has no runtime CDN, API, analytics, telemetry, remote-font, or third-party library dependency.
@@ -50,19 +50,12 @@ Download a standalone HTML file from the [latest release](https://github.com/tto
 
 ## Usage
 
-1. Optionally enter an event name. You can rename it later without losing match results.
-2. Choose the result mode:
-   - Win / loss
-   - Win / draw / loss
-   - Score entry
-3. Add at least three participants. You can add one person at a time or paste multiple names.
-4. Reorder participants with the drag handle or arrow buttons if needed, then confirm the roster.
-5. On **Progress**, select the suggested match to record its result, or use **Courts & tables** to run simultaneous games. Results can be recorded in any order.
-6. On **Matches**, use the list or the round-robin table to find another match. Expand the participant breakdown to see one person’s remaining and completed opponents.
-7. Select a match cell or match row and enter the result. In score mode, enter both scores and the app derives ○ / × / △ automatically.
-8. Use **Standings** to review the current ranking.
-9. Use **Export** for CSV, PNG, or print output.
-10. Select **Events** to start another event or open a saved one. For important events, also export a JSON backup so the event can be restored after browser/site data is cleared or moved to another device.
+1. Enter a participant’s name and press **Add** or Enter. The field is ready for the next name. You need at least three participants. For a list of names, use the multiline entry instead.
+2. For a simple win/loss event, leave the settings as they are. To allow draws, record scores, or name the event, open **Event name and scoring**. You can reorder participants by dragging or using the arrow buttons.
+3. Check the number of participants and matches, then choose **Create fixtures and start**.
+4. On **Progress**, select the next match and enter its result. For win/loss events, choose the winner; for score-based events, enter both scores. The standings update immediately. To run games side by side, choose **Use two courts**.
+5. If another match finishes first, choose it from the list or round-robin table on **Matches**. Expand the participant breakdown to see who still needs to play whom.
+6. Use **Print & export** for paper slips, printed results, PNG or CSV. To start another event or switch to a saved one, open **Manage event → Saved events**.
 
 **Backup and restore:** In Event setup or the running event view, open **Backup & restore** to export or import JSON. Importing adds another saved event instead of replacing the current one. These controls start closed. The Backup & restore button stays in place when you expand or close them.
 
@@ -82,7 +75,7 @@ If all active tiebreak values are identical, participants share the same rank. R
 
 ## Local save, backup, and export
 
-The current event and saved events are kept in this browser's local storage. Open **Events** to switch events, start another, or delete an event after confirmation. Starting a new event retains previous events. A reload normally restores the current event, including match results and the selected page. Up to 500 inactive events can be stored; storage capacity may impose a lower practical limit.
+The current event and saved events are kept in this browser's local storage. During play, open **Manage event → Saved events** to switch events, start another, or delete an event after confirmation. Starting a new event retains previous events. A reload normally restores the current event, including match results and the selected page. Up to 500 inactive events can be stored; storage capacity may impose a lower practical limit.
 
 If previously saved data is damaged, automatic saving is stopped and the original stored text can be downloaded without overwriting it. Browser or operating-system actions can still clear site data. JSON backup is therefore the recovery and portability path for important events.
 
@@ -97,7 +90,7 @@ Exports available during an event:
 - Blank match slips (A4 print)
 - JSON backup / restore
 
-CSV output uses UTF-8 with BOM and protects user-controlled text that begins with common spreadsheet formula prefixes. File-producing exports use an editable, sanitized filename.
+CSV output uses UTF-8 with BOM and protects user-controlled text that begins with common spreadsheet formula prefixes. CSV and PNG exports have a ready-to-use filename. Expand the filename control if you want to change it before saving.
 
 ## Privacy and runtime network protection
 
@@ -172,7 +165,9 @@ After a merge into `main`, the build verifies both standalone HTML files. The re
 │  ├─ screenshot.png
 │  ├─ screenshot-mobile.png
 │  ├─ screenshot-en.png
-│  └─ screenshot-mobile-en.png
+│  ├─ screenshot-mobile-en.png
+│  ├─ setup-mobile.png
+│  └─ setup-mobile-en.png
 ├─ scripts/                      # Verification and regression checks
 ├─ build-standalone.bat          # Windows build entry point
 └─ .github/workflows/            # CI, Pages deployment, and PR preview

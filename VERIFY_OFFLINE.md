@@ -13,7 +13,7 @@ Run `build-standalone.bat` on Windows. Repeat the following checklist for
    Escape, and the backdrop. Repeat at a phone width.
 3. Start a score-based event with at least three participants. Try individual
    entry, multiline paste and participant reordering with the arrow buttons
-   or drag handle. Confirm each unordered pair occurs once.
+   or drag handle. With zero participants the name field should already be visible; after pressing Enter it should be ready for the next name. Check the start action displays the event size once three have joined. Confirm each unordered pair occurs once.
 4. Enter a result from Progress. On Matches, try opening the same result from
    the table and changing the second participant’s score. Check progress,
    standings, filtering, and Undo. Expand the participant breakdown and
@@ -27,7 +27,7 @@ Run `build-standalone.bat` on Windows. Repeat the following checklist for
 6. Save the two CSVs and a standings PNG with edited filenames; open each
    file and compare its contents with the event. Check print preview locally
    without sending anything to a physical printer.
-7. With four participants, add two courts on Progress and assign two disjoint
+7. With four participants, choose Use two courts on Progress and assign two disjoint
    matches. Confirm neither player from the first match can be assigned to the
    second. Reload and check both assignments. Release one without recording a
    result, then record a score on the other; both courts should be free and
@@ -37,7 +37,7 @@ Run `build-standalone.bat` on Windows. Repeat the following checklist for
    There should be 15 matches (10 original + 5 new), with the original score,
    numbers, and byes intact. The new entrant starts on zero points. Reload and
    repeat the check after exporting and importing a JSON backup.
-9. Open Export → Match slips. Compare counts for a round, all unrecorded
+9. Open Print & export → Match slips. Compare counts for a round, all unrecorded
    matches and an assigned court. Print to PDF or use print preview: A4 portrait,
    up to four slips per page, no byes or completed matches. Compare the printed
    names, match numbers and result fields with the app. Cancel printing and
