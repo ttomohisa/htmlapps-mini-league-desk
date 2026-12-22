@@ -1,8 +1,21 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
-### Features (v1.1.0 candidate)
+- Assign pending matches to free courts or tables. While two people are playing, they cannot be called to another court. A result or a manual release frees the court; reload and JSON restore keep the other assignments.
+- Add one late entrant without rebuilding the original fixtures or clearing results. The new participant starts on zero points and plays each existing entrant once in extra rounds. Older backups still open in v1.2.0; use this version or newer to reopen a backup containing a late entrant.
+- Print cut-apart A4 match slips for a round, all unrecorded matches, or the current court assignments. The standings-and-results printout remains separate.
+
+- Keep the **Backup & restore** button in place when opening or closing its controls, both during setup and during play.
+- Start by entering names. Once the roster is ready, the start button sits beside the match count. Event name and scoring are optional; the next match and the result action lead the running event view.
+- Keep adding a late entrant separate from rebuilding the draw. Group print options separately from PNG/CSV downloads.
+- Use the same header wordmark in both languages. Keep the desktop local-processing badge in place. Show the version, MIT license and UTC build time in Help and retain a concise desktop footer.
+- Keep focus in the selected score field and accept keyboard submission even when a result is reopened immediately after cancelling.
+- If a result cannot be saved, keep a warning visible instead of displaying a success message. The edited result can still be backed up as JSON before closing the page.
+
+## 1.1.0
+
+### Features
 - Clarify that adjusting participants or the result mode after starting a tournament rebuilds pairings and clears recorded results; routine result edits and event renaming do not.
 - Save and switch among multiple locally stored events without creating an account; edit event names without touching match results.
 - Show the number of completed matches in the event overview rather than round count.
@@ -12,7 +25,7 @@
 - Replace the overview's round count with completed match count, updated from the current results.
 
 
-### Design refinement (v1.1.0 candidate)
+### Design refinement
 - Condense the bordered event overview into title/mode and three small counts above one compact toolbar; keep secondary actions and backup accessible without making them separate vertical sections.
 - Keep automatic-save information in the backup disclosure and verify overview size on desktop/phone in Chromium.
 - Restyle event overview edit/output and other secondary actions as quiet text links; reduce button visual weight while preserving clear confirmation controls.
@@ -22,13 +35,13 @@
 - Preserve button affordances, the single highlighted next-match area, keyboard focus, the roster's drag feedback, and mobile navigation.
 
 
-### Changed (v1.1.0 candidate)
+### Changed
 - Remove redundant hero and section descriptions in Japanese and English, and reclaim space during events.
 - Collapse JSON backup and restore under a secondary disclosure; tone down routine autosave status.
 - Fix phone brand descender clipping and hide the local-processing badge on phones.
 - Create a version tag and GitHub Release automatically after a successful merged-main standalone build.
 
-### Fixed (v1.1.0 candidate)
+### Fixed
 - Cancel obsolete Undo callbacks on event switches and support the temporary write-ahead archive entry at the 500-inactive-event limit.
 - Preserve unreadable preexisting active-event data instead of clearing it during startup; offer a local raw-data download and disable writes until repaired.
 - Prevent stale-tab saves from replacing another tab's results; show persistent warnings for conflicts and storage failure.

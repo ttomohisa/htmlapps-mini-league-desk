@@ -21,10 +21,16 @@ const { chromium } = require('playwright');
         page.on('pageerror', error => errors.push(error.message));
         try {
           await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+          if (language !== await page.locator('html').getAttribute('lang')) await page.locator('#languageButton').click();
+          await page.locator('#participantName').waitFor({state:'visible'});
+          await page.evaluate(() => document.fonts.ready);
+          const setupName = `setup${mobile ? '-mobile' : ''}${language === 'en' ? '-en' : ''}.png`;
+          await page.screenshot({path:path.join(output, setupName)});
+
+          if (!await page.locator('#setupOptions').evaluate(el => el.open)) await page.locator('#setupOptions > summary').click();
           await page.locator('#tournamentName').fill(language === 'ja' ? '週末ミニリーグ' : 'Weekend League');
           await page.locator('input[name="resultMode"][value="score"]').check();
           for (const name of (language === 'ja' ? ['佐藤', '青木', '伊藤', '田中'] : ['Alice', 'Ben', 'Chris', 'Dana'])) {
-            await page.locator('#showParticipantAddButton').click();
             await page.locator('#participantName').fill(name);
             await page.locator('#participantForm button[type="submit"]').click();
           }
@@ -32,9 +38,6 @@ const { chromium } = require('playwright');
           await page.locator('#fixtureView').waitFor({ state: 'visible' });
           for (const [a,b] of [[3,1],[2,0]]) {
             await page.locator('#nextMatchButton').click();
-            // Let the result dialog's requestAnimationFrame autofocus settle before
-            // filling; otherwise an automated focus jump can race number input.
-            await page.waitForTimeout(100);
             await page.locator('#scoreA').fill(String(a));
             await page.locator('#scoreB').fill(String(b));
             const entered = await page.evaluate(() => [
@@ -55,6 +58,11 @@ const { chromium } = require('playwright');
               throw new Error('Score entry did not close: ' + JSON.stringify({ language, width, a, b, detail }));
             }
           }
+          // Show a realistic handoff: one match is playing and another table is free.
+          await page.locator('#courtEnable').click();
+          const firstCourt = page.locator('#courtList [data-court="1"]');
+          await firstCourt.locator('.court-picker button').first().click();
+          await firstCourt.locator('[data-match-id]').waitFor();
           if (language !== await page.locator('html').getAttribute('lang')) await page.locator('#languageButton').click();
           await page.evaluate(async () => { AppToast.dismiss(); await document.fonts.ready; scrollTo({top:0,left:0,behavior:'instant'}); });
           await page.waitForTimeout(170);

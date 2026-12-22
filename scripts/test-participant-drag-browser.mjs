@@ -249,67 +249,23 @@ try {
   }
 
 
-  const addState = await cdp.send("Runtime.evaluate", {
-    expression:
-      "(() => {" +
-      "const button=document.getElementById('showParticipantAddButton');" +
-      "const area=document.querySelector('.participant-add-area');" +
-      "const bulk=document.getElementById('bulkDetails');" +
-      "const rect=button.getBoundingClientRect();" +
-      "return {height:rect.height,areaBorder:getComputedStyle(area).borderTopWidth,bulkBorder:getComputedStyle(bulk).borderTopWidth};" +
-      "})()",
-    returnByValue: true
-  });
-  const addMetrics = addState.result && addState.result.value;
-  if (!addMetrics || addMetrics.height > 96 || addMetrics.height < 64) {
-    throw new Error("Add participant card height is not compact: " + JSON.stringify(addMetrics));
-  }
-  if (addMetrics.areaBorder !== "0px" || addMetrics.bulkBorder !== "0px") {
-    throw new Error("Unexpected participant-add separator: " + JSON.stringify(addMetrics));
-  }
-
-  await cdp.send("Runtime.evaluate", {
-    expression: "document.getElementById('showParticipantAddButton').click()"
-  });
-  await sleep(120);
-
-  const opened = await cdp.send("Runtime.evaluate", {
-    expression:
-      "(() => {" +
-      "const button=document.getElementById('showParticipantAddButton');" +
-      "const panel=document.getElementById('participantAddPanel');" +
-      "return {buttonVisible:button.offsetParent!==null,panelHidden:panel.hidden};" +
-      "})()",
-    returnByValue: true
-  });
-  const openedValue = opened.result && opened.result.value;
-  if (!openedValue || openedValue.buttonVisible !== false || openedValue.panelHidden !== false) {
-    throw new Error("Single-add card was not replaced by the form: " + JSON.stringify(openedValue));
-  }
-
-  await cdp.send("Runtime.evaluate", {
-    expression:
-      "(() => {" +
-      "const input=document.getElementById('participantName');" +
-      "input.value='Delta';" +
-      "input.dispatchEvent(new Event('input',{bubbles:true}));" +
-      "document.getElementById('participantForm').requestSubmit();" +
-      "})()"
-  });
-  await sleep(180);
-
+  // Direct input stays usable after every submit, including when a saved roster is restored.
   const added = await cdp.send("Runtime.evaluate", {
-    expression:
-      "(() => ({" +
-      "count:document.querySelectorAll('.participant-name').length," +
-      "buttonVisible:document.getElementById('showParticipantAddButton').offsetParent!==null," +
-      "panelHidden:document.getElementById('participantAddPanel').hidden" +
-      "}))()",
+    expression: `(() => {
+      const input = document.getElementById('participantName');
+      const button = document.getElementById('addParticipantButton');
+      const direct = input.getClientRects().length > 0 && button.getBoundingClientRect().height >= 44;
+      input.value = 'Delta';
+      document.getElementById('participantForm').requestSubmit();
+      return { direct, count: document.querySelectorAll('.participant-name').length,
+        canContinue: document.activeElement === input && input.value === '' && input.getClientRects().length > 0,
+        preview: document.getElementById('startHelp').textContent };
+    })()`,
     returnByValue: true
   });
-  const addedValue = added.result && added.result.value;
-  if (!addedValue || addedValue.count !== 4 || addedValue.buttonVisible !== true || addedValue.panelHidden !== true) {
-    throw new Error("Single-add form did not collapse after success: " + JSON.stringify(addedValue));
+  const addedValue = added.result?.value;
+  if (!addedValue?.direct || addedValue.count !== 4 || !addedValue.canContinue || addedValue.preview !== '4 people · 6 matches') {
+    throw new Error("Direct participant entry or fixture preview failed: " + JSON.stringify(addedValue));
   }
 
   console.log("[OK] Browser participant drag and add UX smoke test passed.");
@@ -405,9 +361,9 @@ try {
       "(() => {" +
       "const hero=document.querySelector('.fixture-hero');" +
       "const styles=getComputedStyle(hero);" +
-      "const details=hero.querySelector('.fixture-backup-details');" +
+      "const toggle=hero.querySelector('#fixtureBackupToggle');" +
       "return {height:hero.getBoundingClientRect().height,border:styles.borderTopWidth," +
-      "backupClosed:!details.open,toolbar:!!hero.querySelector('.fixture-overview-toolbar')};" +
+      "backupClosed:toggle?.getAttribute('aria-expanded')==='false',toolbar:!!hero.querySelector('.fixture-overview-toolbar')};" +
       "})()",
     returnByValue: true
   });
@@ -516,7 +472,6 @@ try {
       "const title=document.getElementById('tournamentName');" +
       "title.value='Second Event';title.dispatchEvent(new Event('input',{bubbles:true}));" +
       "for(const name of ['Delta','Echo','Foxtrot']) {" +
-      "document.getElementById('showParticipantAddButton').click();" +
       "document.getElementById('participantName').value=name;" +
       "document.getElementById('participantForm').requestSubmit();" +
       "}" +

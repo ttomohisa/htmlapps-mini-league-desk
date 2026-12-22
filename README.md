@@ -8,9 +8,7 @@
 
 Mini League Desk is a privacy-focused browser tool for running small round-robin events. It generates the schedule, records results and scores, shows remaining matches and standings, and saves multiple events in the browser without requiring an account.
 
-Current source version: **v1.1.0**. When changes reach `main`, CI creates the matching version tag and GitHub Release.
-
-v1.0.3 pauses background page scrolling while a dialog is open. Dialog headers stay visible while their bodies scroll, keeping backup, output, result-entry, and confirmation actions reachable in short windows. Help retains its fixed header and independently scrollable reading area.
+Current source version: **v1.2.0**. To check the running version and UTC build time, open **? → How to use & notes** and expand the app information at the end.
 
 ## 🚀 Live demo
 
@@ -20,7 +18,13 @@ GitHub Pages delivers the initial HTML. After it loads, event names, participant
 
 [![Mini League Desk screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-mini-league-desk/)
 
-Smartphone screenshot: [assets/screenshot-mobile-en.png](assets/screenshot-mobile-en.png)
+Phone screenshots: [entering participants](assets/setup-mobile-en.png) · [running two courts](assets/screenshot-mobile-en.png)
+
+## Running the event
+
+- **Two tables, one organizer:** On **Progress**, choose **Use two courts**. Each free court offers a match; keep the suggested pair or select a different one, then choose **Start match**. The list leaves out anyone already playing. Entering a result frees the table; release an assignment if a match was called by mistake. Assignments survive a reload.
+- **Someone arrives late:** Choose **Add a late entrant** in the event toolbar, not the setup editor. If five people have already started, adding a sixth appends five matches, one against each original player. Their fixtures and recorded scores stay as they were. The newcomer starts on zero points.
+- **Paper scoring at the table:** In **Print & export → Match slips**, select a round, all unrecorded matches or the matches assigned to courts. Check the count and print four cut-apart slips per A4 page. Each slip identifies the match and leaves space for the result. The app does not read completed slips; enter the results when the slips come back.
 
 ## Features
 
@@ -28,9 +32,9 @@ Smartphone screenshot: [assets/screenshot-mobile-en.png](assets/screenshot-mobil
 - **Use the whole-event round-robin table** — Switch between match list and participant × participant matrix views. Cells show **○ = win, × = loss, △ = draw, — = pending**.
 - **Keep scores as well as outcomes** — In score-entry mode, the matrix keeps the result symbol and shows the row participant's score underneath, such as **○ / 3–1** and **× / 1–3**.
 - **See what needs attention next** — Progress, suggested next matches, remaining opponents, completed matches, and live standings stay available during the event.
-- **Correct results without rebuilding** — Edit or remove recorded results, rename the event, and use Undo for supported actions. Changing the participant roster or scoring mode regenerates fixtures and clears previously recorded results.
-- **Keep and move event data locally** — Events are saved in this browser and can be switched through **Events**. Use JSON backups to move important events to another device.
-- **Export practical results** — Save match-results CSV, standings CSV, a locally generated standings PNG, or print standings and all match results.
+- **Correct results without rebuilding** — Edit or remove recorded results, rename the event, and use Undo for supported actions. To add someone after play starts, use the late-arrival action. Do not use **Manage event → Rebuild schedule** for a late arrival: confirming the warning clears the existing results and court assignments.
+- **Keep and move event data locally** — Events are saved in this browser. During play, switch through **Manage event → Saved events**. Use JSON backups to move important events to another device.
+- **Export results** — Save results or standings as CSV, save a standings PNG, or print the standings and results together. This summary is separate from the blank match slips.
 - **Use it on desktop or phone** — Japanese / English UI, smartphone bottom navigation, narrow-screen handling, visible keyboard focus, and accessible labels are included.
 - **Run without runtime network dependencies** — The standalone build uses CSP `connect-src 'none'` and has no runtime CDN, API, analytics, telemetry, remote-font, or third-party library dependency.
 
@@ -42,30 +46,18 @@ Open the [live demo](https://ttomohisa.github.io/htmlapps-mini-league-desk/). No
 
 ### Use it as a standalone HTML file
 
-1. Download or clone this repository.
-2. Run `.\build-standalone.bat` on Windows.
-3. Open `dist/index.html` directly in your browser.
-4. You can copy that HTML file elsewhere and use it later without a web server.
-
-The build also produces `dist/index.self-extract.html` and the repository-root readable copy `mini-league-desk.html`.
+Download a standalone HTML file from the [latest release](https://github.com/ttomohisa/htmlapps-mini-league-desk/releases/latest), then open it in your browser. Both the readable and self-extracting versions work offline. No build step is needed.
 
 ## Usage
 
-1. Optionally enter an event name. You can rename it later without losing match results.
-2. Choose the result mode:
-   - Win / loss
-   - Win / draw / loss
-   - Score entry
-3. Add at least three participants. You can add one person at a time or paste multiple names.
-4. Reorder participants with the drag handle or arrow buttons if needed, then confirm the roster.
-5. Use **Progress** to see completion status and suggested next matches.
-6. Use **Matches** to switch between the match list and the round-robin table.
-7. Select a match cell or match row and enter the result. In score mode, enter both scores and the app derives ○ / × / △ automatically.
-8. Use **Standings** to review the current ranking.
-9. Use **Export** for CSV, PNG, or print output.
-10. Select **Events** to start another event or open a saved one. For important events, also export a JSON backup so the event can be restored after browser/site data is cleared or moved to another device.
+1. Enter a participant’s name and press **Add** or Enter. The field is ready for the next name. You need at least three participants. For a list of names, use the multiline entry instead.
+2. For a simple win/loss event, leave the settings as they are. To allow draws, record scores, or name the event, open **Event name and scoring**. You can reorder participants by dragging or using the arrow buttons.
+3. Check the number of participants and matches, then choose **Create fixtures and start**.
+4. On **Progress**, select the next match and enter its result. For win/loss events, choose the winner; for score-based events, enter both scores. The standings update immediately. To run games side by side, choose **Use two courts**.
+5. If another match finishes first, choose it from the list or round-robin table on **Matches**. Expand the participant breakdown to see who still needs to play whom.
+6. Use **Print & export** for paper slips, printed results, PNG or CSV. To start another event or switch to a saved one, open **Manage event → Saved events**.
 
-**Backup and restore:** In Event setup or the running event view, open **Backup & restore** to export or import JSON. Importing adds another saved event instead of replacing the current one. These less frequently used actions are collapsed by default.
+**Backup and restore:** In Event setup or the running event view, open **Backup & restore** to export or import JSON. Importing adds another saved event instead of replacing the current one. These controls start closed. The Backup & restore button stays in place when you expand or close them.
 
 ## Ranking rules
 
@@ -83,21 +75,22 @@ If all active tiebreak values are identical, participants share the same rank. R
 
 ## Local save, backup, and export
 
-The current event and saved events are kept in this browser's local storage. Open **Events** to switch events, start another, or delete an event after confirmation. Starting a new event retains previous events. A reload normally restores the current event, including match results and the selected page. Up to 500 inactive events can be stored; storage capacity may impose a lower practical limit.
+The current event and saved events are kept in this browser's local storage. During play, open **Manage event → Saved events** to switch events, start another, or delete an event after confirmation. Starting a new event retains previous events. A reload normally restores the current event, including match results and the selected page. Up to 500 inactive events can be stored; storage capacity may impose a lower practical limit.
 
 If previously saved data is damaged, automatic saving is stopped and the original stored text can be downloaded without overwriting it. Browser or operating-system actions can still clear site data. JSON backup is therefore the recovery and portability path for important events.
 
-If events are edited, switched, or deleted in another tab, this tab stops automatic saving to avoid overwriting those changes. Export a JSON backup first if needed, then reload. Failed browser-storage writes also show a persistent warning. Score-based PNG standings include score-for.
+If events are edited, switched, or deleted in another tab, this tab stops automatic saving to avoid overwriting those changes. Export a JSON backup first if needed, then reload. If the browser cannot save a result, the warning stays visible. Export JSON before reloading to keep the changes on screen. Import older event backups into this version; use v1.2.0 or newer to reopen a backup that contains a late entrant.
 
 Exports available during an event:
 
 - Match Results CSV
 - Standings CSV
 - Standings PNG
-- Print
+- Standings and results (print)
+- Blank match slips (A4 print)
 - JSON backup / restore
 
-CSV output uses UTF-8 with BOM and protects user-controlled text that begins with common spreadsheet formula prefixes. File-producing exports use an editable, sanitized filename.
+CSV output uses UTF-8 with BOM and protects user-controlled text that begins with common spreadsheet formula prefixes. CSV and PNG exports have a ready-to-use filename. Expand the filename control if you want to change it before saving.
 
 ## Privacy and runtime network protection
 
@@ -114,11 +107,11 @@ The app has:
 
 JSON is read only when you explicitly choose a backup file. CSV / PNG / JSON files are generated only when you explicitly export them.
 
-The GitHub Pages version naturally requires an initial request for the HTML itself. For use with the network disconnected, build and open `dist/index.html` locally.
+The GitHub Pages version naturally requires an initial request for the HTML itself. To use the app without a connection, download a standalone HTML file in advance and open it directly.
 
 ## Release verification
 
-The v1.0.0 release checks cover:
+The release checks include:
 
 - explicit 3 / 4 / 5 / 8 / 16 participant cases
 - broader 3–64 round-robin pairing invariants
@@ -159,20 +152,22 @@ Best effort:
 
 ## Release automation
 
-After a merge into `main`, the existing Pages workflow validates and builds the standalone app before creating a semantic-version tag and GitHub Release. The release attaches readable and self-extracting HTML files. Existing releases are not recreated.
+After a merge into `main`, the build verifies both standalone HTML files. The release job publishes them under the version from `app.config.json`. A new tag points to the main commit that was built; an existing release is skipped. Pages deploys in a separate job when enabled.
 
 ## Development and build layout
 
 ```text
 .
 ├─ src/index.template.html       # Editable application source
-├─ app.config.json               # App metadata and v1.1.0 version
+├─ app.config.json               # App metadata and version
 ├─ assets/
 │  ├─ favicon.svg
 │  ├─ screenshot.png
 │  ├─ screenshot-mobile.png
 │  ├─ screenshot-en.png
-│  └─ screenshot-mobile-en.png
+│  ├─ screenshot-mobile-en.png
+│  ├─ setup-mobile.png
+│  └─ setup-mobile-en.png
 ├─ scripts/                      # Verification and regression checks
 ├─ build-standalone.bat          # Windows build entry point
 └─ .github/workflows/            # CI, Pages deployment, and PR preview

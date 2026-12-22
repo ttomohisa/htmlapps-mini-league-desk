@@ -116,7 +116,9 @@ $screenshots = @(
   @{ Path = "assets\screenshot.png"; Width = 1440; Height = 1000 },
   @{ Path = "assets\screenshot-mobile.png"; Width = 390; Height = 844 },
   @{ Path = "assets\screenshot-en.png"; Width = 1440; Height = 1000 },
-  @{ Path = "assets\screenshot-mobile-en.png"; Width = 390; Height = 844 }
+  @{ Path = "assets\screenshot-mobile-en.png"; Width = 390; Height = 844 },
+  @{ Path = "assets\setup-mobile.png"; Width = 390; Height = 844 },
+  @{ Path = "assets\setup-mobile-en.png"; Width = 390; Height = 844 }
 )
 
 foreach ($shot in $screenshots) {
@@ -176,10 +178,10 @@ if ($faviconHash -ne "49785deb702cea23f0a50874af9eb980dd79ddd453ed340245ae5f862c
 
 $readme = Get-Content -Raw -Encoding UTF8 (Join-Path $Root "README.md")
 $readmeJa = Get-Content -Raw -Encoding UTF8 (Join-Path $Root "README.ja.md")
-foreach ($token in @("v1.0.3", "assets/screenshot-en.png", "assets/screenshot-mobile-en.png", "connect-src 'none'")) {
+foreach ($token in @(("v" + [string]$app.version), "assets/screenshot-en.png", "assets/screenshot-mobile-en.png", "connect-src 'none'")) {
   if (-not $readme.Contains($token)) { throw "English README release marker is missing: $token" }
 }
-foreach ($token in @("v1.0.3", "assets/screenshot.png", "assets/screenshot-mobile.png", "connect-src 'none'")) {
+foreach ($token in @(("v" + [string]$app.version), "assets/screenshot.png", "assets/screenshot-mobile.png", "connect-src 'none'")) {
   if (-not $readmeJa.Contains($token)) { throw "Japanese README release marker is missing: $token" }
 }
 

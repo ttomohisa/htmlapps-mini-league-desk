@@ -4,8 +4,8 @@
 
 - **Name:** Mini League Desk
 - **Japanese name:** Mini League Desk / ミニリーグ運営
-- **Current app version:** v1.1.0 (unreleased)
-- **Stable release:** v1.0.3
+- **Current source version:** v1.2.0
+- **Published version:** see the [latest GitHub Release](https://github.com/ttomohisa/htmlapps-mini-league-desk/releases/latest).
 - **One-sentence purpose:** Small-event organizers can prepare a round-robin event, record results, see what is next, find remaining matches, and check standings without accounts or a server.
 - **Primary users:** Organizers of small table-tennis, badminton, futsal, board-game, card-game, school, club, office, and casual round-robin events.
 - **Typical scale:** 3–16 participants. The UI may support larger rosters where browser performance remains reasonable.
@@ -115,7 +115,7 @@ Event name and participants are editable.
 
 ### fixtures
 
-Confirming a roster of at least three participants generates the round-robin schedule and shows it by round. Returning to setup invalidates the generated schedule; confirming again generates a fresh schedule from the current roster.
+Confirming a roster of at least three participants generates the round-robin schedule and shows it by round. Returning to the setup editor clears the generated schedule immediately, with confirmation before losing existing results. Confirming the roster in setup then generates a fresh draw. The separate late-arrival action adds fixtures without rebuilding.
 
 ## 7. Round-robin fixtures — v0.2.0
 
@@ -158,7 +158,7 @@ v1 states:
 - `pending`
 - `completed`
 
-Do not add in-progress, delayed, forfeit, or cancelled states before they have a clear user need.
+Court assignments in v1.2.0 track who is playing without treating an unrecorded match as completed. Assignment does not affect the standings.
 
 ## 9. Result modes — v0.3.0
 
@@ -229,7 +229,7 @@ Show:
 
 Default next match is the first remaining match in generated order.
 
-This is a suggestion, not a lock. Any pending match may be opened and completed.
+This is a suggestion, not a lock. Any pending match may be opened and completed. In v1.2.0, when courts are configured, their assignments replace the ordinary next-match suggestion on Progress.
 
 ## 13. Remaining matches — v0.4.0
 
@@ -318,7 +318,7 @@ Generate a shareable local image containing at least:
 
 ### Print
 
-Provide print CSS for standings and results.
+Provide print CSS for standings and results. Match slips have a separate print layout (see v1.2.0 event operations).
 
 Every file-producing feature must offer an editable safe filename before saving.
 
@@ -413,6 +413,7 @@ For each case:
 - `assets/screenshot-mobile.png` is the Japanese smartphone screenshot.
 - `assets/screenshot-en.png` is the English desktop screenshot.
 - `assets/screenshot-mobile-en.png` is the English smartphone screenshot.
+- `assets/setup-mobile.png` and `assets/setup-mobile-en.png` show the fresh participant-entry form on a 390 × 844 phone in Japanese and English. All six README screenshots can be reproduced with `node scripts/capture-readme-screenshots.cjs` after building.
 - Japanese README references the Japanese screenshots.
 - English README references the English screenshots.
 - screenshots must not contain template/starter application UI.
@@ -569,6 +570,23 @@ The exported standings PNG keeps its full localized record heading within its av
 - Keep result entry, standings, persistence, exports, and the existing local-processing shield unchanged.
 - Verify the contract in source, readable, repository-root, and decoded self-extract HTML; use native wheel, keyboard, and geometry checks to verify actual scrolling behavior.
 
+## v1.2.0 event operations
+
+- **Courts and tables.** On Progress, the optional courts control supports up to 32 numbered courts/tables. The two-court shortcut creates two free courts. A free court offers unrecorded matches in fixture order whose two participants are not assigned elsewhere. Starting a match occupies the court; entering a result or explicitly releasing it frees it. Releasing does not record a result. A busy court cannot be removed. Remember the assignments on reload and in JSON backups. An older event without court assignments starts with no courts.
+- **Late entries.** From an event in progress or already complete, add one valid participant at a time up to the usual limit of 64. Preview the number of new matches before adding. Append one pending match against each existing participant, one extra round per match, without renumbering existing rounds, fixtures, or byes. Preserve the existing scores and matches. The new entrant has zero played matches and zero league points; an already-complete event reopens. Repeating this operation still schedules each pair exactly once. Import earlier backups; opening a late-entry event in an older app is not supported.
+- **Match slips.** Under Print & export, print only unrecorded matches for one round, all rounds, or current court assignments. Default to the first round still containing an unrecorded match. Preview match and sheet counts, and disable printing for empty selections. On A4 portrait, split a sheet into four cut-apart slips with event name, fixture number, round, assigned court (if any), opponents, and space to record the outcome appropriate to the event mode. Do not include completed matches or byes. Generating or cancelling slips never changes results or court assignments. Keep the separate standings-and-results print command.
+
+## v1.2.0 event desk
+
+- The header retains the app icon, the same Mini League Desk wordmark and typography in both languages, the language switch, and Help. Do not put the version or an explanatory subtitle under the title. Preserve the desktop local-processing badge location.
+- On first load, show participant entry immediately. Enter or Add registers a name and returns focus to the empty field. Keep bulk paste available. At three or more names, show the participant and fixture counts alongside the start control. Keep optional event name and scoring settings folded on phones. Keep match and standings table rules where they help readers follow rows.
+- The participant breakdown on Matches is collapsed initially. It opens to show a participant’s pending and completed opponents without changing results or replacing the fixtures. Lead with the next match and its result-entry action on Progress. For win/loss, show the available winners as equally weighted controls. Include a draw only when the mode permits it.
+- Keep late entry, Print & export, and backup accessible. Put saved events, renaming and destructive schedule rebuilding in Manage event; do not place the rebuild alongside adding a late entrant.
+- Expandable app information at the end of Help shows the version, MIT license, and actual UTC build time. The desktop footer contains version and license information with a repository link. Hide the informational footer on phones and short touch-oriented landscape screens; keep the functional navigation available.
+- In setup and during a running event, opening and closing the backup controls must not shift their trigger or leave the page scrolled away from it.
+- Opening score entry may focus the first score field, but must not move focus away from a field the operator has already selected.
+- Scoring rules and shared ranks remain unchanged. Imports still create a separate event without replacing the current one.
+
 ## v1.1.0 visual hierarchy
 - Event overview: a single restrained outline, a first row with title/mode and three compact counts, and a slim action/navigation row. Autosave explanation lives inside the existing backup disclosure.
 - Compact event overview must preserve backup, export, participant-edit, keyboard focus and phone tab alignment.
@@ -603,7 +621,7 @@ The exported standings PNG keeps its full localized record heading within its av
 - The active event uses the original single-document storage key; inactive events are saved in a separately validated archive collection with no server synchronization.
 - Switching archives the active event before changing the current event. Removing the activated event from the archive happens afterward, so interrupted switches may retain a harmless duplicate rather than lose data.
 - Saved events can be opened, deleted after explicit confirmation, or followed by a new event. JSON backups retain schema v1 and imports create an independent event instead of replacing the current event.
-- Existing results and fixtures remain unchanged when only the event name is edited. Returning to participant setup and confirming a modified roster or scoring mode regenerates fixtures; warn before clearing existing results.
+- Existing results and fixtures remain unchanged when only the event name is edited. Returning to participant setup clears the schedule, with a warning before any existing results are cleared; confirming the roster then regenerates fixtures.
 - The overview shows participants, total matches, and completed matches; rounds remain visible in the match list and CSV.
 - Unreadable stored current-event data must not be erased by automatic setup renders; stop saving and offer the original raw text for download.
 - Up to 500 inactive events can be archived, subject to browser storage quota. Event switching may transiently hold 501 archive entries while its previous active event is safely copied; cleanup removes the newly active entry afterward.

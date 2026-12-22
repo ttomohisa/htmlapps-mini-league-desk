@@ -64,7 +64,7 @@ $requiredTokens = @(
   'aria-describedby="exportFilenameHelp"',
   'function rememberDialogOpener',
   'function restoreDialogOpener',
-  'data-match-id',
+  'row.dataset.matchId = match.id',
   "item.setAttribute('role', 'listitem')",
   "root.setAttribute('role', 'list')"
 )

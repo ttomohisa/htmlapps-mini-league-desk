@@ -96,8 +96,10 @@ test('compact intro, backup disclosure and smartphone layout contracts', () => {
   assert.doesNotMatch(source, /id="heroTitle"/);
   assert.match(source, /id="pageIntro" class="page-intro"/);
   assert.match(source, /\$\('#pageIntro'\)\.hidden = inEvent/);
-  assert.equal((source.match(/<details class="backup-details/g) || []).length, 2);
-  assert.equal((source.match(/<summary data-i18n="backupDetails">/g) || []).length, 2);
+  for (const prefix of ['setup','fixture']) {
+    assert.match(source, new RegExp('class="backup-toggle" id="'+prefix+'BackupToggle" aria-expanded="false" aria-controls="'+prefix+'BackupPanel"'));
+    assert.match(source, new RegExp('<div id="'+prefix+'BackupPanel" hidden>'));
+  }
   for (const id of ['setupExportBackupButton','setupImportBackupButton','exportBackupButton','importBackupButton']) {
     assert.match(source, new RegExp('id="' + id + '"'));
   }
@@ -126,7 +128,7 @@ test('visual hierarchy uses cards only for the main sections', () => {
   const css=source.slice(start, end);
   for (const selector of ['.panel, .league-page, .ready-view', '.result-mode-card', '.participant',
     '.fixture-hero', '.round-card', '.match-row', '.standing-row', '.next-match-card',
-    '.next-match-button', '.participant-match-panel', '.opponent-group']) {
+    '#nextMatchButton', '.participant-match-panel', '.opponent-group']) {
     assert.ok(css.includes(selector), 'Missing flattened visual treatment: '+selector);
   }
   assert.match(css, /\.next-match-card, \.completion-card[\s\S]*?background: #eaf4ee/);
@@ -151,9 +153,11 @@ test('event overview keeps one clear outer boundary without nested stat cards', 
 
 test('quiet secondary actions and real mobile-page scroll target', () => {
   for (const id of ['backToEditButton','openExportButton','shuffleButton',
-    'viewPendingButton','viewFinalStandingsButton','completionExportButton']) {
-    assert.match(source, new RegExp('class="button text-link" id="' + id + '"'));
+    'viewPendingButton','completionExportButton']) {
+    assert.match(source, new RegExp('<button[^>]*id="' + id + '"[^>]*type="button"'));
   }
+  assert.match(source, /class="button primary" id="nextMatchButton"/);
+  assert.match(source, /class="button primary" id="viewFinalStandingsButton"/);
   assert.match(source, /id="confirmParticipantsButton" type="button"/);
   assert.match(source, /const page = document\.getElementById\(button\.dataset\.mobilePageTarget\)/);
   assert.match(source, /page\.getBoundingClientRect\(\)\.top \+ window\.scrollY - headerHeight - 12/);
@@ -173,7 +177,7 @@ test('event overview is a compact header with essential information and intact a
     'backToEditButton','openExportButton','exportBackupButton','importBackupButton']) {
     assert.match(hero, new RegExp('id="' + id + '"'), id);
   }
-  assert.match(hero, /<details class="backup-details fixture-backup-details">[\s\S]*?<p class="fixture-save-status"/);
+  assert.match(hero, /id="fixtureBackupPanel" hidden>[\s\S]*?<p class="fixture-save-status"/);
   assert.match(hero, /class="fixture-kicker sr-only"/);
   const style = source.split('/* Compact event overview: two deliberate rows rather than a stack of cards. */')[1].split('@media print')[0];
   assert.match(style, /\.fixture-hero\s*\{[\s\S]*?padding: 16px 20px 12px/);
