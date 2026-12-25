@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.2.0
 
 - Assign pending matches to free courts or tables. While two people are playing, they cannot be called to another court. A result or a manual release frees the court; reload and JSON restore keep the other assignments.

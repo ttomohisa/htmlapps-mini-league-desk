@@ -615,7 +615,7 @@ The exported standings PNG keeps its full localized record heading within its av
 
 ## Shared phone layout
 
-- Hide the informational footer and the nonessential local-processing badge at the existing 600px phone breakpoint; preserve functional controls. The desktop badge and localized copy remain unchanged.
+- Hide the informational footer and the nonessential local-processing badge at the existing 820px phone breakpoint; preserve functional controls. The desktop badge and localized copy remain unchanged.
 
 ## Multiple events (device-local) — v1.1.0
 - The active event uses the original single-document storage key; inactive events are saved in a separately validated archive collection with no server synchronization.
@@ -626,3 +626,11 @@ The exported standings PNG keeps its full localized record heading within its av
 - Unreadable stored current-event data must not be erased by automatic setup renders; stop saving and offer the original raw text for download.
 - Up to 500 inactive events can be archived, subject to browser storage quota. Event switching may transiently hold 501 archive entries while its previous active event is safely copied; cleanup removes the newly active entry afterward.
 - On switching events, dismiss pending Undo actions that reference result objects from the previous event. Local browser data deletion may remove all stored events; advise JSON backups for important data. If storage or cross-tab checks fail, do not proceed with switching.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.

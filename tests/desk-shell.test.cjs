@@ -7,7 +7,7 @@ test('the fixed brand is language-independent and build metadata is in Help and 
   const header = html.match(/<header class="app-header">([\s\S]*?)<\/header>/)[1];
   assert.doesNotMatch(header, /versionBadge|version-badge/);
   assert.match(header, /class="brand-name" lang="en">Mini League Desk</);
-  assert.match(html, /id="helpDialog"[\s\S]+?<details class="app-info">[\s\S]+?id="builtAt"/);
+  assert.match(html, /id="helpDialog"[\s\S]+?<details data-bk-about class="app-info">[\s\S]+?id="builtAt"/);
   assert.match(html, /BUILD_MANIFEST\.generatedAtUtc/);
   assert.match(html, /<footer[\s\S]*?id="footerVersion"[\s\S]*?href="https:\/\/github.com\/ttomohisa\/htmlapps-mini-league-desk"/);
 });
