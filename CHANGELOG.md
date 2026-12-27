@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-27
+
+- The app name stays available as the main heading while you work. Heading levels now follow the structure of the workspace for easier navigation.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.

@@ -8,7 +8,7 @@
 
 Mini League Desk is a privacy-focused browser tool for running small round-robin events. It generates the schedule, records results and scores, shows remaining matches and standings, and saves multiple events in the browser without requiring an account.
 
-Current source version: **v1.2.0**. To check the running version and UTC build time, open **? → How to use & notes** and expand the app information at the end.
+Current source version: **v1.2.1**. To check the running version and UTC build time, open **? → How to use & notes** and expand the app information at the end.
 
 ## 🚀 Live demo
 
@@ -203,3 +203,7 @@ Licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PA
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
+
+## v1.2.1
+
+The app name stays available as the main heading while you work. Heading levels now follow the structure of the workspace for easier navigation.

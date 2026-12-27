@@ -184,7 +184,7 @@
       gap: 16px;
       margin-bottom: 18px;
     }
-    .panel-head h3 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
+    .panel-head h2 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
     .panel-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
     .count-badge {
       display: inline-flex;
@@ -528,7 +528,7 @@
       font-size: 11px;
       font-weight: 800;
     }
-    .fixture-hero h3 { margin: 16px 0 5px; font-size: clamp(21px,3vw,28px); letter-spacing: -.025em; overflow-wrap: anywhere; }
+    .fixture-hero h2 { margin: 16px 0 5px; font-size: clamp(21px,3vw,28px); letter-spacing: -.025em; overflow-wrap: anywhere; }
     .fixture-stats {
       display: grid;
       grid-template-columns: repeat(3,minmax(0,1fr));
@@ -805,10 +805,10 @@
       border-radius: 13px;
       background: var(--accent-soft);
     }
-    .next-match-card h4,
-    .following-block h4,
+    .next-match-card h3,
+    .following-block h3,
     .participant-match-panel h4,
-    .completion-card h4 { margin: 0; font-size: 12px; }
+    .completion-card h3 { margin: 0; font-size: 12px; }
     .next-match-round { display: block; color: var(--muted); font-size: 10px; font-weight: 700; }
     .next-match-names { display: block; margin-top: 3px; overflow-wrap: anywhere; font-size: 15px; }
     .following-block { margin-top: 14px; }
@@ -1508,7 +1508,7 @@
     .setup-roster { grid-area: roster; min-width: 0; padding: 4px 12px 0; }
     .setup-roster .roster-toolbar { flex-direction: row; align-items: center; margin: 0; }
     .setup-roster .roster-toolbar button { flex: none; }
-    .setup-roster h3 { margin: 0; font-size: 16px; }
+    .setup-roster h2 { margin: 0; font-size: 16px; }
     .setup-roster > p { margin: 0 0 4px; }
     .start-card {
       margin-top: 22px;
@@ -1540,7 +1540,7 @@
       border-radius: 0;
       background: transparent;
     }
-    .fixture-hero h3 { margin: 8px 0 2px; font-size: clamp(23px,3vw,29px); }
+    .fixture-hero h2 { margin: 8px 0 2px; font-size: clamp(23px,3vw,29px); }
     .fixture-mode { margin-top: 6px; padding: 0; border-radius: 0; background: transparent; }
     .fixture-stats, .progress-summary { gap: 0; }
     .fixture-stat, .progress-stat {
@@ -1810,7 +1810,7 @@
       min-width: 0;
     }
     .fixture-identity { min-width: 0; flex: 1 1 220px; }
-    .fixture-hero .fixture-identity h3 {
+    .fixture-hero .fixture-identity h2 {
       margin: 0;
       font-size: clamp(20px, 2.4vw, 24px);
       line-height: 1.3;
@@ -1899,7 +1899,7 @@
     }
     @media (max-width: 600px) {
       .fixture-hero { gap: 9px; padding: 13px 15px 9px; }
-      .fixture-hero .fixture-identity h3 { font-size: 20px; }
+      .fixture-hero .fixture-identity h2 { font-size: 20px; }
       .fixture-overview-toolbar { padding-top: 8px; }
       /* Let individual actions wrap as one list rather than reserving a whole extra row for backup. */
       .fixture-overview-tools .fixture-actions.data-actions { display: contents; }
@@ -2031,7 +2031,7 @@
     #nextMatchButton, #courtEnable, .court-list button, .court-controls button,
     #completionState .progress-actions .button { min-height: 44px; }
     .next-match-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; align-items: center; }
-    .next-match-card h4, .court-board h4, .completion-card h4 { margin: 0; font-size: 1rem; }
+    .next-match-card h3, .court-board h3, .completion-card h3 { margin: 0; font-size: 1rem; }
     .next-match-card .next-match-names { grid-column: 1; font-size: 1.15rem; line-height: 1.35; margin: 0; }
     .next-match-card .next-match-round { grid-column: 1; margin-top: 8px; }
     #nextMatchButton { grid-column: 2; grid-row: 1 / span 3; }
@@ -2255,7 +2255,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt=""></div>
         <div class="brand-copy">
-          <p class="brand-name" lang="en">Mini League Desk</p>
+          <h1 class="brand-name" lang="en">Mini League Desk</h1>
         </div>
       </div>
       <div class="header-actions" data-bk-actions>
@@ -2281,7 +2281,7 @@
     <section id="setupView" class="setup-grid" data-i18n-aria-label="setupLabel" aria-label="大会作成">
       <section class="panel setup-entry" aria-labelledby="entryTitle">
         <div class="panel-head">
-          <h3 id="entryTitle" data-i18n="entryTitle">参加者を登録</h3>
+          <h2 id="entryTitle" data-i18n="entryTitle">参加者を登録</h2>
           <div class="count-badge"><strong id="participantCount">0</strong><span id="participantUnit">人</span></div>
         </div>
         <div class="participant-add-area">
@@ -2312,7 +2312,7 @@
 
       <section class="setup-settings panel" aria-labelledby="settingsTitle">
         <div class="panel-head">
-          <h3 id="settingsTitle" data-i18n="settingsTitle">大会設定</h3>
+          <h2 id="settingsTitle" data-i18n="settingsTitle">大会設定</h2>
           <button class="button text-link" id="setupEventLibraryButton" type="button" data-i18n="eventLibraryOpen">大会一覧</button>
         </div>
         <details id="setupOptions">
@@ -2363,7 +2363,7 @@
 
       <section class="setup-roster" id="rosterWithData" aria-labelledby="rosterTitle" hidden>
         <div class="roster-toolbar">
-          <h3 id="rosterTitle" data-i18n="rosterTitle">参加者一覧</h3>
+          <h2 id="rosterTitle" data-i18n="rosterTitle">参加者一覧</h2>
           <button class="button text-link" id="shuffleButton" type="button" data-i18n="shuffle">シャッフル</button>
         </div>
         <p class="field-note" id="reorderHelp" data-i18n="reorderHelp">ドラッグまたは矢印で順番を調整できます。</p>
@@ -2376,7 +2376,7 @@
         <div class="fixture-overview-main">
           <div class="fixture-identity">
             <span class="fixture-kicker sr-only" data-i18n="fixtureKicker">大会を進行中</span>
-            <h3 id="fixtureTitle" tabindex="-1"></h3>
+            <h2 id="fixtureTitle" tabindex="-1"></h2>
             <div class="fixture-mode"><span data-i18n="resultModeShort">記録方式</span><strong id="fixtureModeLabel"></strong></div>
           </div>
           <div class="fixture-stats" aria-live="polite">
@@ -2416,17 +2416,17 @@
 
       <div class="league-overview-grid">
         <section id="progressPage" class="league-page app-mobile-page is-mobile-active" aria-labelledby="progressHeading">
-          <h3 class="sr-only" id="progressHeading" data-i18n="progressHeading">進行</h3>
+          <h2 class="sr-only" id="progressHeading" data-i18n="progressHeading">進行</h2>
           <div id="progressActiveState">
             <div class="next-match-card">
-              <h4 data-i18n="nextMatch">次の試合</h4>
+              <h3 data-i18n="nextMatch">次の試合</h3>
               <div class="next-match-round" id="nextMatchRound"></div>
               <div class="next-match-names" id="nextMatchNames"></div>
               <button class="button primary" id="nextMatchButton" type="button" data-i18n="progressEnter" aria-describedby="nextMatchNames">結果を入力</button>
             </div>
             <button class="button text-link" id="courtEnable" type="button" data-i18n="courtEnable">2面で進める</button>
             <div class="following-block" id="followingBlock">
-              <h4 data-i18n="followingMatches">その次</h4>
+              <h3 data-i18n="followingMatches">その次</h3>
               <div class="following-list" id="followingMatches"></div>
             </div>
             <div class="progress-actions">
@@ -2434,7 +2434,7 @@
             </div>
           </div>
           <section class="court-board" id="courtBoard" hidden aria-labelledby="courtHeading">
-            <h4 id="courtHeading" data-i18n="courtTitle" tabindex="-1">コート・卓</h4>
+            <h3 id="courtHeading" data-i18n="courtTitle" tabindex="-1">コート・卓</h3>
             <div class="court-list" id="courtList"></div>
             <p class="court-status" id="courtStatus"></p>
             <div class="court-controls">
@@ -2444,7 +2444,7 @@
             </div>
           </section>
           <div class="completion-card" id="completionState" hidden>
-            <h4 data-i18n="eventComplete">全試合が終了しました</h4>
+            <h3 data-i18n="eventComplete">全試合が終了しました</h3>
             <p data-i18n="eventCompleteLead">最終順位が確定しました。</p>
             <div class="progress-actions">
               <button class="button primary" id="viewFinalStandingsButton" type="button" data-i18n="viewFinalStandings">最終順位を見る</button>
@@ -2463,7 +2463,7 @@
         <section id="standingsPage" class="league-page app-mobile-page standings-page" aria-labelledby="standingsHeading">
           <div class="panel-head">
             <div>
-              <h3 id="standingsHeading" data-i18n="standingsHeading">順位</h3>
+              <h2 id="standingsHeading" data-i18n="standingsHeading">順位</h2>
             </div>
           </div>
           <div class="standings-list" id="standingsList" aria-live="polite"></div>
@@ -2473,7 +2473,7 @@
       <section id="matchesPage" class="league-page app-mobile-page matches-page" aria-labelledby="fixturesHeading">
         <div class="panel-head">
           <div>
-            <h3 id="fixturesHeading" data-i18n="fixturesHeading">対戦</h3>
+            <h2 id="fixturesHeading" data-i18n="fixturesHeading">対戦</h2>
           </div>
         </div>
         <details class="participant-match-panel">
